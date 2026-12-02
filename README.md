@@ -10,7 +10,7 @@ install in a few seconds, each theme a folder — and an example to learn from.
 | 🎨 | [`apps/paint.gleam`](apps/paint.gleam) | **Paint** («Disegno»): pencil, brush, eraser, lines, rectangles, ellipses, fill and colour picker, with undo; opens your pictures and saves them in your files — the example of `gleam.files` |
 | 🕓 | [`apps/clock.gleam`](apps/clock.gleam) | **Clock** («Orologio»): a clock for the desktop, with hands or with digits — a click changes the face, each clock remembers its own. An app made **only of widgets**, and the example of them |
 | 📝 | [`apps/notes.gleam`](apps/notes.gleam) | **Notes**: a tiny list of notes, and the smallest complete example of the format (menu, shortcuts, an asset, a data migration) |
-| 📖 | [`apps/books.gleam`](apps/books.gleam) | **Books** («Libri»): reads your ePub books, turning the pages or scrolling, with the contents on the side, notes over the page, the size and font you like and a light or dark page as your theme; remembers where you are in each book, from any computer. Opens the zip in the browser and shows each chapter cleaned (no scripts, nothing that leaves the page) |
+| 📖 | [`apps/books.gleam`](apps/books.gleam) | **Books** («Libri»): reads your ePub books, turning the pages or scrolling, with the contents on the side and notes over the page; A− A+ (or a pinch) for the size, *Night* for a dark page, the font you like; remembers where you are in each book, from any computer. Opens the zip in the browser and shows each chapter cleaned (no scripts, nothing that leaves the page) |
 
 Every app speaks English and Italian, follows the light and dark themes of the desktop, and works on phones too.
 
@@ -53,8 +53,8 @@ All of them are made to be played and used with a finger:
 - **Paint**: draw with a finger or a pen; the tools are one row that scrolls sideways, the picture takes the rest
   of the screen.
 - **Notes**: one column; the field stays at the top, above the keyboard.
-- **Books**: a tap on the right or left of the page turns it, a swipe too; the contents cover the page and close
-  when a chapter is chosen; the text panel (*Text* in the bar) fits a 360 px wide screen.
+- **Books**: a tap on the right or left of the page turns it, a swipe too; two fingers apart or together make the
+  text bigger or smaller; the contents cover the page and close when a chapter is chosen.
 
 The general rules for phones are in the guide below, under *Phones and tablets*.
 
@@ -228,7 +228,7 @@ with nothing to save). It applies to the item of ☰ and to the button of the ba
 **Icons** (for `icon="…"`): `new`, `open`, `save`, `save-as`, `print`, `download`, `upload`, `new-window`,
 `folder-plus`, `plus`, `edit`, `trash`, `archive`, `undo`, `redo`, `eraser`, `refresh`, `search`, `share`, `people`,
 `star`, `flag`, `play`, `check`, `close`, `info`, `help`, `settings`, `view`, `list`, `grid`, `details`, `month`,
-`agenda`, `day`, `today`, `image`, `text`, `palette`, `link`, `mail`, `home`, `sidebar`, `back`, `forward`, `up`,
+`agenda`, `day`, `today`, `image`, `text`, `palette`, `link`, `mail`, `home`, `sidebar`, `back`, `forward`, `up`, `zoom-in`, `zoom-out`, `moon`,
 `news`, `podcast`, `feeds`, `lines`, `clock`, `tag`, `clip`, `checklist`, `activity`. An unknown name shows no icon.
 
 ## Files

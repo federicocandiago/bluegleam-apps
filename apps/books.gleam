@@ -9,15 +9,16 @@
   with the reader's size and font. The place reached in each book, a small cover and the reader's choices are kept
   with gleam.data; the books themselves stay in Files, given to the app one at a time (Open, or Files › Open with…).
 -->
-<gleam-app id="net.bluegleam.books" version="1.0.0" author="Bluegleam">
+<gleam-app id="net.bluegleam.books" version="1.1.0" author="Bluegleam">
 
   <translations>
     <lang code="en" default="true"><![CDATA[{
       "name": "Books",
       "description": "Read your ePub books, a page at a time, and pick up where you left off.",
-      "info": "Open an ePub from your files (or from Files › Open with…) and read it turning the pages, or scrolling.\nBooks remembers where you are in each book: open it again and it starts from there, from any computer.\nThe text grows and shrinks, changes font, and the page is light or dark as your theme.\nOnly books without DRM. Books sees only the books you open with it, and never goes on the internet.",
+      "info": "Open an ePub from your files (or from Files › Open with…) and read it turning the pages, or scrolling.\nBooks remembers where you are in each book: open it again and it starts from there, from any computer.\nThe text grows and shrinks (A− A+, or pinch the page), changes font, and the page is light or dark as your theme (Night switches it).\nOnly books without DRM. Books sees only the books you open with it, and never goes on the internet.",
       "file": "File", "view": "View",
-      "open": "Open a book…", "library": "Library", "contents": "Contents", "text": "Text", "newWindow": "New window",
+      "open": "Open a book…", "library": "Library", "contents": "Contents", "textPanel": "Text and page…", "newWindow": "New window",
+      "smallerShort": "A−", "biggerShort": "A+", "night": "Night",
       "bigger": "Bigger text", "smaller": "Smaller text",
       "serif": "Font with serifs", "sans": "Font without serifs",
       "pageTheme": "Page as the theme", "pageLight": "Light page", "pageDark": "Dark page",
@@ -50,9 +51,10 @@
     <lang code="it"><![CDATA[{
       "name": "Libri",
       "description": "Leggi i tuoi libri ePub, una pagina alla volta, e riprendi da dove eri.",
-      "info": "Apri un ePub dai tuoi file (o da File › Apri con…) e leggilo sfogliando le pagine, o scorrendo.\nLibri si ricorda a che punto sei in ogni libro: riaprilo e riparte da lì, anche da un altro computer.\nIl testo si ingrandisce e si rimpicciolisce, cambia carattere, e la pagina è chiara o scura come il tuo tema.\nSolo libri senza DRM. Libri vede solo i libri che apri con lui, e non va mai su internet.",
+      "info": "Apri un ePub dai tuoi file (o da File › Apri con…) e leggilo sfogliando le pagine, o scorrendo.\nLibri si ricorda a che punto sei in ogni libro: riaprilo e riparte da lì, anche da un altro computer.\nIl testo si ingrandisce e si rimpicciolisce (A− A+, o pizzicando la pagina), cambia carattere, e la pagina è chiara o scura come il tuo tema (Notte la cambia).\nSolo libri senza DRM. Libri vede solo i libri che apri con lui, e non va mai su internet.",
       "file": "File", "view": "Visualizza",
-      "open": "Apri un libro…", "library": "Libreria", "contents": "Indice", "text": "Testo", "newWindow": "Nuova finestra",
+      "open": "Apri un libro…", "library": "Libreria", "contents": "Indice", "textPanel": "Testo e pagina…", "newWindow": "Nuova finestra",
+      "smallerShort": "A−", "biggerShort": "A+", "night": "Notte",
       "bigger": "Testo più grande", "smaller": "Testo più piccolo",
       "serif": "Carattere con grazie", "sans": "Carattere senza grazie",
       "pageTheme": "Pagina come il tema", "pageLight": "Pagina chiara", "pageDark": "Pagina scura",
@@ -84,7 +86,7 @@
     }]]></lang>
   </translations>
 
-  <icon><![CDATA[<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d93f2"/><stop offset=".55" stop-color="#4459cf"/><stop offset="1" stop-color="#2a37a0"/></linearGradient><linearGradient id="l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eef2f8"/><stop offset=".75" stop-color="#ffffff"/><stop offset="1" stop-color="#d9e1ec"/></linearGradient><linearGradient id="r" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#eef2f8"/><stop offset=".75" stop-color="#ffffff"/><stop offset="1" stop-color="#d9e1ec"/></linearGradient></defs><path d="M2 13.5c7.6-2.9 15.4-2.3 22 1.9 6.6-4.2 14.4-4.8 22-1.9V42c-7.6-2.6-15.4-2-22 2.2C17.4 40 9.6 39.4 2 42Z" fill="url(#c)" stroke="#232f8f" stroke-width="1.3" stroke-linejoin="round"/><path d="M3.4 15c6.6-2.1 13.6-1.5 19.6 2" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.2" stroke-linecap="round"/><path d="M4.6 38.9c6.6-1.6 13.3-.8 19.4 2.8 6.1-3.6 12.8-4.4 19.4-2.8" fill="none" stroke="#c9d3e2" stroke-width="1.6"/><path d="M4.8 37.2c6.5-1.6 13.2-.8 19.2 2.6 6-3.4 12.7-4.2 19.2-2.6" fill="none" stroke="#e6ecf4" stroke-width="1.6"/><path d="M5 8.6c7-2 13.9-1 18.6 3.6v26.6c-4.9-3.9-11.6-4.9-18.6-3Z" fill="url(#l)" stroke="#9fadc0" stroke-linejoin="round"/><path d="M43 8.6c-7-2-13.9-1-18.6 3.6v26.6c4.9-3.9 11.6-4.9 18.6-3Z" fill="url(#r)" stroke="#9fadc0" stroke-linejoin="round"/><g fill="none" stroke="#97a9c2" stroke-width="1.4" stroke-linecap="round"><path d="M8.6 14.6c3.9-.8 7.6-.2 11 1.8M8.6 19.2c3.9-.8 7.6-.2 11 1.8M8.6 23.8c3.9-.8 7.6-.2 11 1.8M8.6 28.4c2.9-.6 5.6-.3 8 .8"/><path d="M39.4 14.6c-3.9-.8-7.6-.2-11 1.8M39.4 19.2c-3.9-.8-7.6-.2-11 1.8M39.4 23.8c-3.9-.8-7.6-.2-11 1.8M39.4 28.4c-2.9-.6-5.6-.3-8 .8"/></g><path d="M24 12.2V38.8" stroke="#8a99b0" stroke-width="1.1"/><path d="M6 9.9c5.8-1.5 11.8-.7 16.2 2.7-5-1.8-10.4-2-16.2-.6Z" fill="#fff" opacity=".9"/></svg>]]></icon>
+  <icon><![CDATA[<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8e0bb"/><stop offset=".55" stop-color="#4ea576"/><stop offset="1" stop-color="#2d7753"/></linearGradient><linearGradient id="d" x1="0" x2="1"><stop offset="0" stop-color="#2d7753" stop-opacity=".85"/><stop offset=".16" stop-color="#2d7753" stop-opacity="0"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient><radialGradient id="b" cx=".5" cy="1" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef3ef"/></linearGradient><linearGradient id="r" x1="0" x2="1"><stop offset="0" stop-color="#f6dd92"/><stop offset=".55" stop-color="#e2b547"/><stop offset="1" stop-color="#b8871f"/></linearGradient></defs><rect x="10" y="5" width="30" height="38" rx="3" fill="#fffdf8" stroke="#d9c7ad" stroke-width=".8"/><rect x="7" y="4" width="30" height="40" rx="3" fill="url(#v)" stroke="#246240" stroke-width=".8"/><rect x="7" y="4" width="30" height="40" rx="3" fill="url(#d)"/><rect x="7" y="28" width="30" height="16" rx="3" fill="url(#b)"/><path d="M8.2 7.2a3 3 0 0 1 3-3h22.6a3 3 0 0 1 3 3v9.5C27 13 17.5 13.5 8.2 19.5Z" fill="url(#g)"/><circle cx="22" cy="20" r="9" fill="url(#w)"/><g transform="translate(22 19.5) scale(.92)" fill="#3a8d63"><path d="M0-2.7C-2.1-4.6-4.8-5-7.3-4.4V4.6C-4.8 4-2.1 4.4 0 6.2Z"/><path d="M0-2.7C2.1-4.6 4.8-5 7.3-4.4V4.6C4.8 4 2.1 4.4 0 6.2Z"/></g><path d="M28.4 38.5h5v8.2l-2.5-2-2.5 2Z" fill="url(#r)" stroke="#9a7016" stroke-width=".7" stroke-linejoin="round"/></svg>]]></icon>
 
   <window width="920" height="680"/>
 
@@ -96,6 +98,7 @@
       <item label="open" action="open" shortcut="Ctrl+O" icon="open"/>
       <item label="library" action="library" icon="home"/>
       <item label="contents" action="contents" icon="list"/>
+      <item label="textPanel" action="text" icon="text"/>
       <separator/>
       <item label="newWindow" action="" target="window" icon="new-window"/>
     </menu>
@@ -115,12 +118,15 @@
     </menu>
   </menu>
 
+  <!-- the same actions as View › bigger and smaller: gleam.ui.state() greys both at the ends -->
   <bar>
     <item label="contents" action="contents" icon="list"/>
-    <item label="text" action="text" icon="text"/>
+    <item label="smallerShort" action="smaller" icon="zoom-out"/>
+    <item label="biggerShort" action="bigger" icon="zoom-in"/>
+    <item label="night" action="night" icon="moon"/>
   </bar>
 
-  <asset name="book.svg" type="image/svg+xml"><![CDATA[<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d93f2"/><stop offset=".55" stop-color="#4459cf"/><stop offset="1" stop-color="#2a37a0"/></linearGradient><linearGradient id="l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eef2f8"/><stop offset=".75" stop-color="#ffffff"/><stop offset="1" stop-color="#d9e1ec"/></linearGradient><linearGradient id="r" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#eef2f8"/><stop offset=".75" stop-color="#ffffff"/><stop offset="1" stop-color="#d9e1ec"/></linearGradient></defs><path d="M2 13.5c7.6-2.9 15.4-2.3 22 1.9 6.6-4.2 14.4-4.8 22-1.9V42c-7.6-2.6-15.4-2-22 2.2C17.4 40 9.6 39.4 2 42Z" fill="url(#c)" stroke="#232f8f" stroke-width="1.3" stroke-linejoin="round"/><path d="M3.4 15c6.6-2.1 13.6-1.5 19.6 2" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.2" stroke-linecap="round"/><path d="M4.6 38.9c6.6-1.6 13.3-.8 19.4 2.8 6.1-3.6 12.8-4.4 19.4-2.8" fill="none" stroke="#c9d3e2" stroke-width="1.6"/><path d="M4.8 37.2c6.5-1.6 13.2-.8 19.2 2.6 6-3.4 12.7-4.2 19.2-2.6" fill="none" stroke="#e6ecf4" stroke-width="1.6"/><path d="M5 8.6c7-2 13.9-1 18.6 3.6v26.6c-4.9-3.9-11.6-4.9-18.6-3Z" fill="url(#l)" stroke="#9fadc0" stroke-linejoin="round"/><path d="M43 8.6c-7-2-13.9-1-18.6 3.6v26.6c4.9-3.9 11.6-4.9 18.6-3Z" fill="url(#r)" stroke="#9fadc0" stroke-linejoin="round"/><g fill="none" stroke="#97a9c2" stroke-width="1.4" stroke-linecap="round"><path d="M8.6 14.6c3.9-.8 7.6-.2 11 1.8M8.6 19.2c3.9-.8 7.6-.2 11 1.8M8.6 23.8c3.9-.8 7.6-.2 11 1.8M8.6 28.4c2.9-.6 5.6-.3 8 .8"/><path d="M39.4 14.6c-3.9-.8-7.6-.2-11 1.8M39.4 19.2c-3.9-.8-7.6-.2-11 1.8M39.4 23.8c-3.9-.8-7.6-.2-11 1.8M39.4 28.4c-2.9-.6-5.6-.3-8 .8"/></g><path d="M24 12.2V38.8" stroke="#8a99b0" stroke-width="1.1"/><path d="M6 9.9c5.8-1.5 11.8-.7 16.2 2.7-5-1.8-10.4-2-16.2-.6Z" fill="#fff" opacity=".9"/></svg>]]></asset>
+  <asset name="book.svg" type="image/svg+xml"><![CDATA[<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8e0bb"/><stop offset=".55" stop-color="#4ea576"/><stop offset="1" stop-color="#2d7753"/></linearGradient><linearGradient id="d" x1="0" x2="1"><stop offset="0" stop-color="#2d7753" stop-opacity=".85"/><stop offset=".16" stop-color="#2d7753" stop-opacity="0"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient><radialGradient id="b" cx=".5" cy="1" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef3ef"/></linearGradient><linearGradient id="r" x1="0" x2="1"><stop offset="0" stop-color="#f6dd92"/><stop offset=".55" stop-color="#e2b547"/><stop offset="1" stop-color="#b8871f"/></linearGradient></defs><rect x="10" y="5" width="30" height="38" rx="3" fill="#fffdf8" stroke="#d9c7ad" stroke-width=".8"/><rect x="7" y="4" width="30" height="40" rx="3" fill="url(#v)" stroke="#246240" stroke-width=".8"/><rect x="7" y="4" width="30" height="40" rx="3" fill="url(#d)"/><rect x="7" y="28" width="30" height="16" rx="3" fill="url(#b)"/><path d="M8.2 7.2a3 3 0 0 1 3-3h22.6a3 3 0 0 1 3 3v9.5C27 13 17.5 13.5 8.2 19.5Z" fill="url(#g)"/><circle cx="22" cy="20" r="9" fill="url(#w)"/><g transform="translate(22 19.5) scale(.92)" fill="#3a8d63"><path d="M0-2.7C-2.1-4.6-4.8-5-7.3-4.4V4.6C-4.8 4-2.1 4.4 0 6.2Z"/><path d="M0-2.7C2.1-4.6 4.8-5 7.3-4.4V4.6C4.8 4 2.1 4.4 0 6.2Z"/></g><path d="M28.4 38.5h5v8.2l-2.5-2-2.5 2Z" fill="url(#r)" stroke="#9a7016" stroke-width=".7" stroke-linejoin="round"/></svg>]]></asset>
 
   <style><![CDATA[
     body { overflow: hidden; }
@@ -176,8 +182,8 @@
     #view { flex: 1; min-height: 0; position: relative; outline: none; }
     #clip:focus { outline: none; }
     #clip { position: absolute; overflow: hidden; overflow: clip; }
-    #view.is-paged { touch-action: pan-y pinch-zoom; cursor: default; }
-    #view.is-scrolled #clip { inset: 0; overflow: auto; overscroll-behavior: contain; }
+    #view.is-paged { touch-action: none; cursor: default; }
+    #view.is-scrolled #clip { inset: 0; overflow: auto; overscroll-behavior: contain; touch-action: pan-y; }
     #page { box-sizing: border-box; }
     #view.is-paged #page { will-change: transform; }
     #view.is-scrolled #page { max-width: calc(var(--bk-size) * 36); margin: 0 auto; padding: 28px clamp(16px, 5vw, 48px) 12px; }
@@ -210,6 +216,8 @@
     .note-body input { width: 100%; box-sizing: border-box; }
     .note-actions { display: flex; justify-content: flex-end; gap: 8px; padding: 6px 12px 12px; }
 
+    #zoom { position: absolute; left: 50%; top: 42%; z-index: 15; transform: translate(-50%, -50%); padding: 8px 16px; color: #fff; font: 600 18px/1 var(--gleam-font); font-variant-numeric: tabular-nums; background: rgba(0, 0, 0, .62); border-radius: 999px; pointer-events: none; opacity: 0; transition: opacity .25s; }
+    #zoom.is-on { opacity: 1; transition: none; }
     #loading { position: absolute; inset: 0; z-index: 30; display: grid; place-content: center; justify-items: center; gap: 12px; color: var(--gleam-muted); background: color-mix(in srgb, var(--gleam-bg, #fff) 70%, transparent); }
     .spinner { width: 30px; height: 30px; border: 3px solid var(--gleam-border); border-top-color: var(--gleam-accent); border-radius: 50%; animation: spin .8s linear infinite; }
     :root[data-motion="reduced"] .spinner { animation-duration: 2.4s; }
@@ -246,6 +254,7 @@
             <div class="row"><span data-t="page"></span><span class="segmented" id="seg-page"><label><input type="radio" name="page" value="theme"><span data-t="theme"></span></label><label><input type="radio" name="page" value="light"><span data-t="light"></span></label><label><input type="radio" name="page" value="dark"><span data-t="dark"></span></label></span></div>
             <div class="row"><span data-t="reading"></span><span class="segmented" id="seg-flow"><label><input type="radio" name="flow" value="paged"><span data-t="pagesShort"></span></label><label><input type="radio" name="flow" value="scrolled"><span data-t="scrollShort"></span></label></span></div>
           </div>
+          <div id="zoom" aria-live="polite"></div>
           <div id="note" class="pop" hidden><div class="note-head"><strong id="note-title"></strong><button type="button" class="toc-close" id="note-close">×</button></div><div class="note-body" id="note-body"></div><div class="note-actions" id="note-actions"></div></div>
         </div>
       </section>
@@ -688,6 +697,9 @@
 
     const fontPx = () => Math.round((innerWidth < 600 ? 17 : 18) * prefs.size / 100);
 
+    /** the page is dark now: chosen so, or following a dark theme */
+    const darkPage = () => prefs.page === 'dark' || (prefs.page === 'theme' && document.documentElement.dataset.scheme === 'dark');
+
     function applyPrefs() {
       host.style.setProperty('--bk-size', fontPx() + 'px');
       host.style.setProperty('--bk-font', FONTS[prefs.font] || FONTS.serif);
@@ -706,6 +718,7 @@
       gleam.ui.state('page-theme', { checked: prefs.page === 'theme' });
       gleam.ui.state('page-light', { checked: prefs.page === 'light' });
       gleam.ui.state('page-dark', { checked: prefs.page === 'dark' });
+      gleam.ui.state('night', { checked: darkPage() });
       gleam.ui.state('flow-paged', { checked: prefs.flow === 'paged' });
       gleam.ui.state('flow-scrolled', { checked: prefs.flow !== 'paged' });
       gleam.ui.state('bigger', { disabled: prefs.size >= SIZES[SIZES.length - 1] });
@@ -1064,12 +1077,14 @@
       }
     }
 
+    const READER_ONLY = ['contents', 'text', 'bigger', 'smaller', 'night']; // in ☰ and in the bar, while a book is open
+
     function showReader() {
       $('library').hidden = true;
       $('reader').hidden = false;
       $('toc').hidden = !(prefs.toc && innerWidth > 700);
       gleam.ui.title(B.title || t('untitled'));
-      for (const a of ['contents', 'text']) gleam.ui.state(a, { hidden: false });
+      for (const a of READER_ONLY) gleam.ui.state(a, { hidden: false });
       applyPrefs();
     }
     function showLibrary() {
@@ -1079,7 +1094,7 @@
       $('reader').hidden = true;
       $('library').hidden = false;
       gleam.ui.title('');
-      for (const a of ['contents', 'text']) gleam.ui.state(a, { hidden: true });
+      for (const a of READER_ONLY) gleam.ui.state(a, { hidden: true });
       drawLibrary();
     }
 
@@ -1171,27 +1186,66 @@
     }
 
     // ── The reader's choices ───────────────────────────────────────────────────────────────────────────────
+    let zoomTimer = 0;
     function choosePref(name, value) {
       if (prefs[name] === value) return;
       prefs[name] = value;
       prefsChanged = true;
+      if (name === 'size' && !$('reader').hidden) { // the new size, a moment in the middle of the page
+        $('zoom').textContent = value + '%';
+        $('zoom').classList.add('is-on');
+        clearTimeout(zoomTimer);
+        zoomTimer = setTimeout(() => $('zoom').classList.remove('is-on'), 700);
+      }
       if (B && !$('reader').hidden) {
         if (name === 'flow') show(current.index, { frac: fraction() });
         else relayout();
       } else applyPrefs();
       remember();
     }
-    function resize(step) {
-      const i = SIZES.indexOf(prefs.size);
-      choosePref('size', SIZES[Math.max(0, Math.min(SIZES.length - 1, (i < 0 ? 2 : i) + step))]);
+    const sizeIndex = () => { const i = SIZES.indexOf(prefs.size); return i < 0 ? 2 : i; };
+    const toSize = (i) => choosePref('size', SIZES[Math.max(0, Math.min(SIZES.length - 1, i))]);
+    const resize = (step) => toSize(sizeIndex() + step);
+    /** Night: the page the other way (light ↔ dark); back to «as the theme» when that is what the theme gives */
+    function night() {
+      const want = !darkPage();
+      choosePref('page', want === (document.documentElement.dataset.scheme === 'dark') ? 'theme' : want ? 'dark' : 'light');
     }
 
     // ── Hands: taps, swipes, the wheel, the keyboard ──────────────────────────────────────────────────────
+    // two fingers apart or together: a step of size each time the distance grows or shrinks by a sixth
+    const STEP = Math.log(1.18);
+    const fingers = new Map();
+    let pinch = null;
+    let pinchedAt = 0;
+    const spread = () => { const [a, b] = [...fingers.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+    view.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'touch') return;
+      fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (fingers.size === 2) { pinch = { d0: spread(), i0: sizeIndex() }; pinchedAt = Date.now(); }
+    });
+    view.addEventListener('pointermove', (e) => {
+      if (!fingers.has(e.pointerId)) return;
+      fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pinch && fingers.size === 2 && pinch.d0 > 0) {
+        pinchedAt = Date.now();
+        const step = Math.round(Math.log(spread() / pinch.d0) / STEP);
+        if (SIZES[Math.max(0, Math.min(SIZES.length - 1, pinch.i0 + step))] !== prefs.size) toSize(pinch.i0 + step);
+      }
+    });
+    const lift = (e) => {
+      fingers.delete(e.pointerId);
+      if (fingers.size < 2 && pinch) { pinch = null; pinchedAt = Date.now(); }
+    };
+    view.addEventListener('pointercancel', lift);
+    const pinchedNow = () => !!pinch || Date.now() - pinchedAt < 450; // the fingers lifted after a pinch: no tap, no swipe
+
     let down = null;
     let swiped = false;
     view.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY }; swiped = false; });
     view.addEventListener('pointerup', (e) => {
-      if (!down) return;
+      lift(e);
+      if (!down || pinchedNow()) { swiped = true; return; }
       const dx = e.clientX - down.x;
       const dy = e.clientY - down.y;
       down.moved = Math.hypot(dx, dy) > 8;
@@ -1205,15 +1259,27 @@
       $('textbox').hidden = true;
       const link = e.composedPath().find((n) => n instanceof Element && n.hasAttribute('data-href'));
       if (link) { e.preventDefault(); follow(link); return; }
-      if (swiped || down?.moved || prefs.flow !== 'paged' || selected()) return;
+      if (swiped || down?.moved || pinchedNow() || prefs.flow !== 'paged' || selected()) return;
       const r = view.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width;
       if (x < 0.3) prev(); else if (x > 0.7) next();
     });
     let wheelLock = false;
     let wheelTimer = 0;
+    let zoomWheel = 0;
+    let zoomWheelTimer = 0;
+    let gesture = null; // Safari's pinch of the trackpad (gesture events, not wheel)
     view.addEventListener('wheel', (e) => {
-      if (prefs.flow !== 'paged' || e.ctrlKey) return;
+      if (e.ctrlKey) { // the trackpad's pinch (Chrome, Firefox) or Ctrl + wheel: the size, not the zoom of the browser
+        e.preventDefault();
+        if (gesture) return;
+        zoomWheel -= e.deltaY * (e.deltaMode === 1 ? 33 : 1);
+        clearTimeout(zoomWheelTimer);
+        zoomWheelTimer = setTimeout(() => { zoomWheel = 0; }, 300);
+        if (Math.abs(zoomWheel) >= 50) { resize(zoomWheel > 0 ? 1 : -1); zoomWheel = 0; }
+        return;
+      }
+      if (prefs.flow !== 'paged') return;
       e.preventDefault();
       const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
       clearTimeout(wheelTimer);
@@ -1222,6 +1288,14 @@
       wheelLock = true;
       if (d > 0) next(); else prev();
     }, { passive: false });
+    view.addEventListener('gesturestart', (e) => { e.preventDefault(); if (!fingers.size) gesture = { i0: sizeIndex() }; });
+    view.addEventListener('gesturechange', (e) => {
+      e.preventDefault();
+      if (!gesture || fingers.size || !e.scale) return;
+      const i = gesture.i0 + Math.round(Math.log(e.scale) / STEP);
+      if (SIZES[Math.max(0, Math.min(SIZES.length - 1, i))] !== prefs.size) toSize(i);
+    });
+    view.addEventListener('gestureend', (e) => { e.preventDefault(); gesture = null; });
     clip.addEventListener('scroll', () => { if (prefs.flow !== 'paged' && B) { cancelAnimationFrame(clip.raf); clip.raf = requestAnimationFrame(after); } });
 
     document.addEventListener('keydown', (e) => {
@@ -1270,6 +1344,7 @@
         case 'library': return showLibrary();
         case 'contents': return B && !$('reader').hidden && toggleContents();
         case 'text': if (B && !$('reader').hidden) { closePop(); setTimeout(() => { $('textbox').hidden = !$('textbox').hidden; }, 0); } return;
+        case 'night': return night();
         case 'bigger': return resize(1);
         case 'smaller': return resize(-1);
         case 'serif': case 'sans': return choosePref('font', name);
@@ -1277,6 +1352,8 @@
         case 'flow-paged': case 'flow-scrolled': return choosePref('flow', name.slice(5));
       }
     });
+    gleam.on('theme', () => applyPrefs()); // the colours follow by themselves (CSS); Night's ✓ is told here
+
     gleam.on('data', async () => { // another window saved: its books join ours (ours, open here, stays as it is here)
       const fresh = await gleam.data.get().catch(() => null);
       if (!fresh || !Array.isArray(fresh.books)) return;
