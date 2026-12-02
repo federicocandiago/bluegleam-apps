@@ -10,6 +10,7 @@ install in a few seconds, each theme a folder — and an example to learn from.
 | 🎨 | [`apps/paint.gleam`](apps/paint.gleam) | **Paint** («Disegno»): pencil, brush, eraser, lines, rectangles, ellipses, fill and colour picker, with undo; opens your pictures and saves them in your files — the example of `gleam.files` |
 | 🕓 | [`apps/clock.gleam`](apps/clock.gleam) | **Clock** («Orologio»): a clock for the desktop, with hands or with digits — a click changes the face, each clock remembers its own. An app made **only of widgets**, and the example of them |
 | 📝 | [`apps/notes.gleam`](apps/notes.gleam) | **Notes**: a tiny list of notes, and the smallest complete example of the format (menu, shortcuts, an asset, a data migration) |
+| 📖 | [`apps/books.gleam`](apps/books.gleam) | **Books** («Libri»): reads your ePub books, turning the pages or scrolling, with the contents on the side, notes over the page, the size and font you like and a light or dark page as your theme; remembers where you are in each book, from any computer. Opens the zip in the browser and shows each chapter cleaned (no scripts, nothing that leaves the page) |
 
 Every app speaks English and Italian, follows the light and dark themes of the desktop, and works on phones too.
 
@@ -52,6 +53,8 @@ All of them are made to be played and used with a finger:
 - **Paint**: draw with a finger or a pen; the tools are one row that scrolls sideways, the picture takes the rest
   of the screen.
 - **Notes**: one column; the field stays at the top, above the keyboard.
+- **Books**: a tap on the right or left of the page turns it, a swipe too; the contents cover the page and close
+  when a chapter is chosen; the text panel (*Text* in the bar) fits a 360 px wide screen.
 
 The general rules for phones are in the guide below, under *Phones and tablets*.
 
