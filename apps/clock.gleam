@@ -5,7 +5,7 @@
   add it. A click on the clock turns it from hands to digits and back; each clock on the desktop remembers its own
   face (gleam.widget.config). Read BLUEGLEAM-APPS.md, «Widgets», for the whole story.
 -->
-<gleam-app id="net.bluegleam.clock" version="1.0.0" author="Bluegleam" kind="widget">
+<gleam-app id="net.bluegleam.clock" version="1.0.1" author="Bluegleam" kind="widget">
 
   <translations>
     <lang code="en" default="true"><![CDATA[{
@@ -61,7 +61,8 @@
     .hand.h::before { width: 5px; height: 26%; }
     .hand.m::before { width: 3.5px; height: 37%; }
     .hand.s::before { width: 1.5px; height: 42%; bottom: 42%; background: var(--gleam-accent); }
-    .cap.btn { inset: auto; left: 50%; top: 50%; width: 13%; height: 13%; min-height: 0; padding: 0; translate: -50% -50%; border-radius: calc(var(--gleam-radius) * 100); }
+    /* the cap: a pin where the hands meet, just wide enough to cover the hour hand's foot (its rim thin in every theme) */
+    .cap.btn { inset: auto; left: 50%; top: 50%; width: max(7px, 6%); height: max(7px, 6%); min-width: 0; min-height: 0; padding: 0; box-sizing: border-box; border-width: 1px; translate: -50% -50%; border-radius: calc(var(--gleam-radius) * 100); }
 
     /* digits: two keys of the theme, the colon between them, the seconds as a bar of the main colour */
     .digits { display: grid; gap: 10px; justify-items: center; align-self: center; }

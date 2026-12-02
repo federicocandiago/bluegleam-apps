@@ -21,7 +21,8 @@ Every app speaks English and Italian, follows the light and dark themes of the d
 ## Install one
 
 1. Download the `.gleam` file (open it on GitHub, then *Download raw file*).
-2. In Bluegleam open **Applications › Add an app** and drop the file on *Upload a .gleam file*.
+2. In Bluegleam open **Install apps › Add an app** and drop the file on *Upload a .gleam file*. (Bluegleam ships
+   these apps too: they are the **Dotgleam apps** of *Install apps*, one click away.)
 3. It appears on the desktop and in the Start menu. To update it later, upload a newer version: its data are kept.
    An app made only of widgets (Clock) is not on the desktop: add it with a right click on the desktop › *Add a widget…*.
 
@@ -60,7 +61,7 @@ The general rules for phones are in the guide below, under *Phones and tablets*.
 
 ## Make your own
 
-The whole format follows: the same guide Bluegleam gives in *Applications › Add an app*. Pull requests with new
+The whole format follows: the same guide Bluegleam gives in *Install apps › Add an app*. Pull requests with new
 apps are welcome — one `.gleam` file per app, in `games/` or `apps/`, with English and Italian texts.
 
 ---
@@ -69,7 +70,7 @@ apps are welcome — one `.gleam` file per app, in `games/` or `apps/`, with Eng
 
 **Bluegleam** is a desktop that runs in the browser. A Bluegleam app is **one XML file** with the extension `.gleam`:
 its texts, icon, menu, style, HTML and JavaScript all live in that file. The user uploads it in
-*Applications › Add an app*; from then on it has its own icon and window, and the same bar as every other app of
+*Install apps › Add an app*; from then on it has its own icon and window, and the same bar as every other app of
 the desktop: ☰ with its menu, its title, its buttons, ⚙.
 
 This guide is complete: an app written by following it, part by part, works the first time. It describes the
@@ -438,7 +439,7 @@ start; if something can't work on a small screen, say so in `info` rather than b
 </gleam-app>
 ```
 
-A bigger example, with files: **Paint** (`paint.gleam`, in *Applications › Add an app › Examples*) opens pictures
+A bigger example, with files: **Paint** (`paint.gleam`, among the *Dotgleam apps* of *Install apps*) opens pictures
 with `gleam.files.open()`, is offered by Files thanks to `<opens>`, starts from `gleam.launch.file`, saves with
 `gleam.files.write()` and `gleam.files.saveAs()`, and remembers its tools with `gleam.data`. Its *Undo*, *Redo* and *Save*
 are buttons of the bar (`<bar>`), kept up to date with `gleam.ui.state()` and `gleam.ui.dirty()`.
