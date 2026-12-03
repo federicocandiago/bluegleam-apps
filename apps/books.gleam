@@ -9,13 +9,13 @@
   with the reader's size and font. The place reached in each book, a small cover and the reader's choices are kept
   with gleam.data; the books themselves stay in Files, given to the app one at a time (Open, or Files › Open with…).
 -->
-<gleam-app id="net.bluegleam.books" version="1.1.1" author="Bluegleam">
+<gleam-app id="net.bluegleam.books" version="1.2.0" author="Bluegleam">
 
   <translations>
     <lang code="en" default="true"><![CDATA[{
       "name": "Books",
       "description": "Read your ePub books, a page at a time, and pick up where you left off.",
-      "info": "Open an ePub from your files (or from Files › Open with…) and read it turning the pages, or scrolling.\nBooks remembers where you are in each book: open it again and it starts from there, from any computer.\nThe text grows and shrinks (A− A+, or pinch the page), changes font, and the page is light or dark as your theme (Night switches it).\nOnly books without DRM. Books sees only the books you open with it, and never goes on the internet.",
+      "info": "Open an ePub from your files (or from Files › Open with…) and read it turning the pages, or scrolling.\nBooks remembers where you are in each book: tap it in the library and it starts from there, from any computer.\nSelect some text to highlight it; the highlights are listed beside the contents.\nThe text grows and shrinks (A− A+, or pinch the page), changes font, and the page is light or dark as your theme (Night switches it).\nOnly books without DRM. Books sees only the books you open with it, and never goes on the internet.",
       "file": "File", "view": "View",
       "open": "Open a book…", "library": "Library", "contents": "Contents", "textPanel": "Text and page…", "newWindow": "New window",
       "smallerShort": "A−", "biggerShort": "A+", "night": "Night",
@@ -30,6 +30,12 @@
       "emptyTitle": "No books yet",
       "emptyText": "Open an ePub from your files: Books remembers where you are in it.",
       "resumeHint": "To go on with a book, open it again from your files: it starts where you left off.",
+      "resumeTap": "Tap a book to go on from where you left off.",
+      "gone": "«{name}» is no longer among your files (or no longer yours to open): choose it again.",
+      "highlight": "Highlight", "unhighlight": "Remove the highlight", "marksTab": "Highlights",
+      "noMarks": "Nothing highlighted yet: select some text and choose «Highlight».",
+      "markGone": "Passage not found: has the book changed?", "removeMark": "Remove",
+      "tooManyMarks": "This book has {n} highlights already: remove some first.",
       "backTo": "Back to the book",
       "forget": "Take off the list",
       "readPct": "{n}% read", "finished": "Finished", "justOpened": "Just opened",
@@ -51,7 +57,7 @@
     <lang code="it"><![CDATA[{
       "name": "Libri",
       "description": "Leggi i tuoi libri ePub, una pagina alla volta, e riprendi da dove eri.",
-      "info": "Apri un ePub dai tuoi file (o da File › Apri con…) e leggilo sfogliando le pagine, o scorrendo.\nLibri si ricorda a che punto sei in ogni libro: riaprilo e riparte da lì, anche da un altro computer.\nIl testo si ingrandisce e si rimpicciolisce (A− A+, o pizzicando la pagina), cambia carattere, e la pagina è chiara o scura come il tuo tema (Notte la cambia).\nSolo libri senza DRM. Libri vede solo i libri che apri con lui, e non va mai su internet.",
+      "info": "Apri un ePub dai tuoi file (o da File › Apri con…) e leggilo sfogliando le pagine, o scorrendo.\nLibri si ricorda a che punto sei in ogni libro: toccalo nella libreria e riparte da lì, anche da un altro computer.\nSeleziona un pezzo di testo per evidenziarlo; gli evidenziati sono elencati accanto all'indice.\nIl testo si ingrandisce e si rimpicciolisce (A− A+, o pizzicando la pagina), cambia carattere, e la pagina è chiara o scura come il tuo tema (Notte la cambia).\nSolo libri senza DRM. Libri vede solo i libri che apri con lui, e non va mai su internet.",
       "file": "File", "view": "Visualizza",
       "open": "Apri un libro…", "library": "Libreria", "contents": "Indice", "textPanel": "Testo e pagina…", "newWindow": "Nuova finestra",
       "smallerShort": "A−", "biggerShort": "A+", "night": "Notte",
@@ -66,6 +72,12 @@
       "emptyTitle": "Ancora nessun libro",
       "emptyText": "Apri un ePub dai tuoi file: Libri si ricorda a che punto sei.",
       "resumeHint": "Per continuare un libro, aprilo di nuovo dai tuoi file: riparte da dove eri.",
+      "resumeTap": "Tocca un libro per riprenderlo da dove eri.",
+      "gone": "«{name}» non è più tra i tuoi file (o non puoi più aprirlo): sceglilo di nuovo.",
+      "highlight": "Evidenzia", "unhighlight": "Togli l'evidenziazione", "marksTab": "Evidenziati",
+      "noMarks": "Ancora niente di evidenziato: seleziona un pezzo di testo e scegli «Evidenzia».",
+      "markGone": "Passo non trovato: il libro è cambiato?", "removeMark": "Togli",
+      "tooManyMarks": "Questo libro ha già {n} evidenziazioni: togline qualcuna prima.",
       "backTo": "Torna al libro",
       "forget": "Togli dalla lista",
       "readPct": "Al {n}%", "finished": "Finito", "justOpened": "Appena aperto",
@@ -172,13 +184,31 @@
     #toc-list button { display: block; width: 100%; padding: 7px 8px; color: inherit; font: inherit; font-size: 13px; line-height: 1.35; text-align: start; background: none; border: 0; border-radius: var(--gleam-radius-small); cursor: pointer; }
     #toc-list button:hover { background: var(--gleam-hover); }
     #toc-list button.is-here { background: var(--gleam-selected); font-weight: 600; }
-    #toc-list .muted { padding: 8px; color: var(--gleam-muted); font-size: 13px; }
+    #toc-list .muted, #marks-list .muted { padding: 8px; color: var(--gleam-muted); font-size: 13px; }
+    .side-tabs { display: flex; margin: 0 10px 8px; }
+    .side-tabs label { flex: 1; }
+    .side-tabs label > span { justify-content: center; padding: 4px 8px; font-size: 12.5px; }
+    #marks-list { flex: 1; overflow: auto; padding: 0 6px 12px; }
+    .mark-item { position: relative; display: block; width: 100%; padding: 8px 30px 8px 8px; color: inherit; font: inherit; font-size: 13px; text-align: start; background: none; border: 0; border-radius: var(--gleam-radius-small); cursor: pointer; }
+    .mark-item:hover { background: var(--gleam-hover); }
+    .mark-item small { display: block; margin-bottom: 3px; color: var(--gleam-muted); font-size: 11.5px; }
+    .mark-item q { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; quotes: none; line-height: 1.4; }
+    .mark-item q::before { content: ""; }
+    .mark-item q span { background: color-mix(in srgb, #ffd200 38%, transparent); border-radius: 2px; }
+    .mark-item.is-gone q { color: var(--gleam-muted); font-style: italic; }
+    .mark-item .mark-off { position: absolute; top: 6px; right: 4px; width: 24px; height: 24px; padding: 0; color: var(--gleam-muted); font-size: 16px; line-height: 1; background: none; border: 0; border-radius: 50%; cursor: pointer; }
+    .mark-item .mark-off:hover { color: var(--gleam-text); background: var(--gleam-hover); }
+    #mark-pop { position: absolute; z-index: 18; display: flex; padding: 3px; color: var(--gleam-text); background: var(--gleam-surface); border: 1px solid var(--gleam-border); border-radius: 999px; box-shadow: 0 6px 18px rgba(0, 0, 0, .22); transform: translateX(-50%); }
+    #mark-pop button { display: flex; align-items: center; gap: 6px; padding: 6px 12px; color: inherit; font: 600 13px/1 var(--gleam-font); white-space: nowrap; background: none; border: 0; border-radius: 999px; cursor: pointer; }
+    #mark-pop button:hover { background: var(--gleam-hover); }
+    #mark-pop button::before { content: ""; width: 12px; height: 12px; border-radius: 3px; background: #ffd200; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15); }
+    #mark-pop button.is-off::before { background: none; box-shadow: inset 0 0 0 1.5px currentColor; }
 
     /* the page: light or dark as the theme (or as chosen), never the theme's other colours */
-    #stage { --bk-bg: #fbfaf6; --bk-fg: #24221e; --bk-muted: #7b776f; --bk-link: #2b62a3; --bk-line: rgba(0, 0, 0, .1);
+    #stage { --bk-bg: #fbfaf6; --bk-fg: #24221e; --bk-muted: #7b776f; --bk-link: #2b62a3; --bk-line: rgba(0, 0, 0, .1); --bk-mark: rgba(255, 210, 0, .42);
       flex: 1; min-width: 0; position: relative; display: flex; flex-direction: column; color: var(--bk-fg); background: var(--bk-bg); }
     :root[data-scheme="dark"] #stage:not([data-page="light"]), #stage[data-page="dark"] {
-      --bk-bg: #1c1d1f; --bk-fg: #d9d5cc; --bk-muted: #8f8b83; --bk-link: #91b9ea; --bk-line: rgba(255, 255, 255, .12); }
+      --bk-bg: #1c1d1f; --bk-fg: #d9d5cc; --bk-muted: #8f8b83; --bk-link: #91b9ea; --bk-line: rgba(255, 255, 255, .12); --bk-mark: rgba(255, 186, 60, .3); }
     #view { flex: 1; min-height: 0; position: relative; outline: none; }
     #clip:focus { outline: none; }
     #clip { position: absolute; overflow: hidden; overflow: clip; }
@@ -239,7 +269,9 @@
       </section>
 
       <section id="reader" hidden>
-        <aside id="toc" hidden><div class="toc-head"><strong id="toc-title"></strong><button type="button" class="toc-close" id="toc-close">×</button></div><nav id="toc-list"></nav></aside>
+        <aside id="toc" hidden><div class="toc-head"><strong id="toc-title"></strong><button type="button" class="toc-close" id="toc-close">×</button></div>
+          <div class="segmented side-tabs"><label><input type="radio" name="side" value="toc" checked><span data-t="contents"></span></label><label><input type="radio" name="side" value="marks"><span id="marks-tab"></span></label></div>
+          <nav id="toc-list"></nav><div id="marks-list" hidden></div></aside>
         <div id="stage" data-page="theme">
           <div id="view" tabindex="-1">
             <div id="clip" tabindex="-1">
@@ -255,6 +287,7 @@
             <div class="row"><span data-t="reading"></span><span class="segmented" id="seg-flow"><label><input type="radio" name="flow" value="paged"><span data-t="pagesShort"></span></label><label><input type="radio" name="flow" value="scrolled"><span data-t="scrollShort"></span></label></span></div>
           </div>
           <div id="zoom" aria-live="polite"></div>
+          <div id="mark-pop" hidden><button type="button" id="mark-do"></button></div>
           <div id="note" class="pop" hidden><div class="note-head"><strong id="note-title"></strong><button type="button" class="toc-close" id="note-close">×</button></div><div class="note-body" id="note-body"></div><div class="note-actions" id="note-actions"></div></div>
         </div>
       </section>
@@ -682,6 +715,7 @@
       :host(.paged) .bk-body :is(h1, h2, h3, h4, h5, h6) { break-after: avoid; }
       .bk-end { height: 0; margin: 0; padding: 0; break-before: avoid; }
       .bk-flash { animation: flash 1.6s ease-out; border-radius: 3px; }
+      .bk-body mark.bk-mark { color: inherit; background: var(--bk-mark); border-radius: 2px; cursor: pointer; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
       @keyframes flash { from { background: color-mix(in srgb, var(--bk-link) 30%, transparent); } }
     `;
 
@@ -757,6 +791,7 @@
     const pageOf = (el) => Math.max(0, Math.min(current.pages - 1, Math.floor((offsetX(el) + 2) / L.step)));
 
     function setPage(page) {
+      if (current.page !== page) hidePop();
       current.page = Math.max(0, Math.min(current.pages - 1, page));
       host.style.transform = `translateX(${-current.page * L.step}px)`;
       after();
@@ -830,12 +865,13 @@
       clip.scrollTop = 0;
       shadow.replaceChildren(style, base, built.root);
       current = { index, page: 0, pages: 1 };
+      paintMarks();
       applyPrefs();
       measure();
       await settle();
       if (token !== loadToken) return;
       countPages();
-      const target = where.id ? shadow.getElementById(where.id) : null;
+      const target = where.mark ? shadow.querySelector(`mark[data-mark="${where.mark}"]`) : where.id ? shadow.getElementById(where.id) : null;
       if (target) goToElement(target);
       else if (where.page === 'last') { if (prefs.flow === 'paged') setPage(current.pages - 1); else { clip.scrollTop = clip.scrollHeight; after(); } }
       else if (where.frac) setFraction(where.frac);
@@ -908,6 +944,10 @@
 
     function drawContents() {
       $('toc-title').textContent = B.title || t('untitled');
+      document.querySelector('input[name="side"][value="toc"]').checked = true;
+      $('toc-list').hidden = false;
+      $('marks-list').hidden = true;
+      drawMarks();
       const list = $('toc-list');
       list.replaceChildren();
       if (!B.toc.length) {
@@ -936,6 +976,248 @@
       $('toc').hidden = !on;
       if (innerWidth > 700) { prefs.toc = on; prefsChanged = true; remember(); }
       if (on) $('toc-list').querySelector('.is-here')?.scrollIntoView({ block: 'center' });
+    }
+
+    // ── Highlights: where they are in the chapter's text (from its start, so no page, size or font changes them),
+    //    with a print of the words to find them again if the book changed (and never to mark the wrong ones) ──
+    const MAX_MARKS = 2000;
+    const bodyEl = () => shadow.querySelector('.bk-body');
+    /** a print of a piece of text: 32 bits, the same arithmetic as the search of locate() (rolling) */
+    const hashOf = (text) => {
+      let h = 0;
+      for (let i = 0; i < text.length; i++) h = (Math.imul(h, 31) + text.charCodeAt(i)) | 0;
+      return (h >>> 0).toString(36);
+    };
+    /** where a highlight is in a chapter's text now: at its place, or nearest to it with the same words; -1 if gone */
+    function locate(text, m) {
+      if (m.s + m.l <= text.length && hashOf(text.slice(m.s, m.s + m.l)) === m.h) return m.s;
+      const l = m.l;
+      if (!l || l > text.length) return -1;
+      const target = parseInt(m.h, 36);
+      let pow = 1;
+      for (let i = 1; i < l; i++) pow = Math.imul(pow, 31);
+      let h = 0;
+      for (let i = 0; i < l; i++) h = (Math.imul(h, 31) + text.charCodeAt(i)) | 0;
+      let best = -1;
+      for (let i = 0; ; i++) {
+        if ((h >>> 0) === target && (best < 0 || Math.abs(i - m.s) < Math.abs(best - m.s)) && hashOf(text.slice(i, i + l)) === m.h) best = i;
+        if (i + l >= text.length) break;
+        h = (Math.imul(h - Math.imul(text.charCodeAt(i), pow), 31) + text.charCodeAt(i + l)) | 0;
+      }
+      return best;
+    }
+    function textOffset(node, offset) {
+      const r = document.createRange();
+      r.setStart(bodyEl(), 0);
+      r.setEnd(node, offset);
+      return r.toString().length;
+    }
+    function rangeAt(start, end) {
+      const walker = document.createTreeWalker(bodyEl(), NodeFilter.SHOW_TEXT);
+      const range = document.createRange();
+      let pos = 0;
+      let started = false;
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        const len = n.data.length;
+        if (!started && start < pos + len) { range.setStart(n, start - pos); started = true; }
+        if (started && end <= pos + len) { range.setEnd(n, end - pos); return range; }
+        pos += len;
+      }
+      return null;
+    }
+    /** a highlight drawn: its text wrapped in <mark>, piece by piece (inline, no padding: the pages don't move) */
+    function wrap(range, id) {
+      const root = range.commonAncestorContainer.nodeType === 3 ? range.commonAncestorContainer.parentNode : range.commonAncestorContainer;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) if (range.intersectsNode(n)) nodes.push(n);
+      for (let node of nodes) {
+        const from = node === range.startContainer ? range.startOffset : 0;
+        const to = node === range.endContainer ? range.endOffset : node.data.length;
+        if (to <= from || !node.data.slice(from, to).trim()) continue;
+        if (to < node.data.length) node.splitText(to);
+        if (from > 0) node = node.splitText(from);
+        const mark = document.createElement('mark');
+        mark.className = 'bk-mark';
+        mark.dataset.mark = String(id);
+        node.replaceWith(mark);
+        mark.append(node);
+      }
+    }
+    function unwrap(id) {
+      for (const mark of shadow.querySelectorAll(`mark[data-mark="${id}"]`)) mark.replaceWith(...mark.childNodes);
+      bodyEl()?.normalize();
+    }
+    const marksOf = () => (B.rec.marks ||= []);
+    /** the highlights of the chapter on screen, drawn (one found a little further, after a change of the book: kept there) */
+    function paintMarks() {
+      const body = bodyEl();
+      if (!B || !body) return;
+      const text = body.textContent;
+      for (const m of marksOf().filter((x) => x.c === current.index)) {
+        const at = locate(text, m);
+        if (at < 0) continue;
+        m.s = at;
+        const r = rangeAt(at, at + m.l);
+        if (r) wrap(r, m.at);
+      }
+    }
+
+    /** the selection in the book (inside the shadow: each browser hands it over its own way), or null */
+    function bookRange() {
+      const sel = document.getSelection();
+      if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
+      let r = null;
+      if (sel.getComposedRanges) {
+        let rs;
+        try { rs = sel.getComposedRanges({ shadowRoots: [shadow] }); } catch { rs = sel.getComposedRanges(shadow); }
+        if (rs?.[0] && !rs[0].collapsed) { r = document.createRange(); r.setStart(rs[0].startContainer, rs[0].startOffset); r.setEnd(rs[0].endContainer, rs[0].endOffset); }
+      }
+      if (!r && shadow.getSelection) { const ss = shadow.getSelection(); if (ss && !ss.isCollapsed && ss.rangeCount) r = ss.getRangeAt(0); }
+      if (!r) r = sel.getRangeAt(0);
+      const body = bodyEl();
+      return body && body.contains(r.startContainer) && body.contains(r.endContainer) && r.toString().trim() ? r : null;
+    }
+    const pop = $('mark-pop');
+    let popFor = null; // { range } for a new one, { id } for one to take away
+    function showPop(rect, what) {
+      const st = $('stage').getBoundingClientRect();
+      popFor = what;
+      $('mark-do').textContent = t(what.id ? 'unhighlight' : 'highlight');
+      $('mark-do').classList.toggle('is-off', !!what.id);
+      pop.hidden = false;
+      const above = rect.top - st.top - pop.offsetHeight - 8;
+      pop.style.top = Math.max(6, above >= 6 ? above : rect.bottom - st.top + 8) + 'px';
+      pop.style.left = Math.min(st.width - pop.offsetWidth / 2 - 6, Math.max(pop.offsetWidth / 2 + 6, rect.left - st.left + rect.width / 2)) + 'px';
+    }
+    const hidePop = () => { pop.hidden = true; popFor = null; };
+    let selTimer = 0;
+    document.addEventListener('selectionchange', () => {
+      clearTimeout(selTimer);
+      selTimer = setTimeout(() => {
+        if (!B || $('reader').hidden) return;
+        const r = bookRange();
+        if (r) showPop(r.getBoundingClientRect(), { range: r });
+        else if (popFor?.range) hidePop();
+      }, 220);
+    });
+    function addMark(range) {
+      const body = bodyEl();
+      if (!body) return;
+      let start = textOffset(range.startContainer, range.startOffset);
+      let end = textOffset(range.endContainer, range.endOffset);
+      const text = body.textContent;
+      while (start < end && /\s/.test(text[start])) start++;
+      while (end > start && /\s/.test(text[end - 1])) end--;
+      if (end <= start) return;
+      const marks = marksOf();
+      // over others of the same chapter: one highlight from the first start to the last end
+      for (const m of marks.filter((x) => x.c === current.index && x.s < end && x.s + x.l > start)) {
+        start = Math.min(start, m.s);
+        end = Math.max(end, m.s + m.l);
+        unwrap(m.at);
+        marks.splice(marks.indexOf(m), 1);
+      }
+      if (marks.length >= MAX_MARKS) { gleam.ui.toast(t('tooManyMarks', { n: MAX_MARKS })); return; }
+      const m = { c: current.index, s: start, l: end - start, h: hashOf(text.slice(start, end)), at: Date.now() };
+      marks.push(m);
+      marks.sort((a, b) => a.c - b.c || a.s - b.s);
+      const r = rangeAt(start, end);
+      if (r) wrap(r, m.at);
+      document.getSelection()?.removeAllRanges();
+      drawMarks();
+      remember(true);
+    }
+    function dropMark(id) {
+      const marks = marksOf();
+      const i = marks.findIndex((m) => m.at === id);
+      if (i < 0) return;
+      marks.splice(i, 1);
+      unwrap(id);
+      drawMarks();
+      remember(true);
+    }
+    $('mark-do').addEventListener('pointerdown', (e) => e.preventDefault()); // the selection stays while the button is pressed
+    $('mark-do').addEventListener('click', () => {
+      const what = popFor;
+      hidePop();
+      if (what?.range) addMark(bookRange() || what.range);
+      else if (what?.id) dropMark(what.id);
+    });
+
+    /** a chapter's text as the reader shows it (cleaned): for the list of highlights, without drawing the chapter */
+    async function chapterText(index) {
+      if (index === current.index && bodyEl()) return bodyEl().textContent;
+      B.texts ||= new Map();
+      if (!B.texts.has(index)) {
+        B.texts.set(index, chapterDoc(index).then((doc) => {
+          const body = one(doc, 'body');
+          const el = document.createElement('div');
+          for (const child of body ? body.childNodes : []) { const node = build(child, B.spine[index].path, { images: [] }); if (node) el.append(node); }
+          return el.textContent;
+        }).catch(() => ''));
+      }
+      return B.texts.get(index);
+    }
+    const labelOf = (index) => {
+      const e = B.toc.find((x) => x.path === B.spine[index].path);
+      if (e) return e.label;
+      for (let i = index - 1; i >= 0; i--) { const p = B.toc.find((x) => x.path === B.spine[i].path); if (p) return p.label; }
+      return B.title || t('untitled');
+    };
+    let marksToken = 0;
+    async function drawMarks() {
+      const marks = marksOf();
+      $('marks-tab').textContent = t('marksTab') + (marks.length ? ' · ' + marks.length : '');
+      const list = $('marks-list');
+      if (list.hidden) return;
+      const token = ++marksToken;
+      const items = [];
+      for (const m of marks) {
+        const text = await chapterText(m.c);
+        if (token !== marksToken) return;
+        const at = locate(text, m);
+        items.push([m, at < 0 ? null : text.slice(at, at + m.l)]);
+      }
+      list.replaceChildren();
+      if (!items.length) {
+        const p = document.createElement('p');
+        p.className = 'muted';
+        p.textContent = t('noMarks');
+        list.append(p);
+        return;
+      }
+      for (const [m, words] of items) {
+        const b = document.createElement('div');
+        b.className = 'mark-item' + (words === null ? ' is-gone' : '');
+        b.tabIndex = 0;
+        b.setAttribute('role', 'button');
+        const where = document.createElement('small');
+        where.textContent = labelOf(m.c);
+        const q = document.createElement('q');
+        const span = document.createElement('span');
+        span.textContent = words === null ? t('markGone') : words.length > 240 ? words.slice(0, 240) + '…' : words;
+        q.append(span);
+        const off = document.createElement('button');
+        off.type = 'button';
+        off.className = 'mark-off';
+        off.textContent = '×';
+        off.title = t('removeMark');
+        off.setAttribute('aria-label', t('removeMark'));
+        off.addEventListener('click', (e) => { e.stopPropagation(); dropMark(m.at); });
+        b.append(where, q, off);
+        const go = () => { if (words === null) return; show(m.c, { mark: m.at }); if (innerWidth <= 700) toggleContents(false); };
+        b.addEventListener('click', go);
+        b.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+        list.append(b);
+      }
+    }
+    for (const input of document.querySelectorAll('input[name="side"]')) {
+      input.addEventListener('change', () => {
+        $('toc-list').hidden = input.value !== 'toc';
+        $('marks-list').hidden = input.value !== 'marks';
+        if (input.value === 'marks') drawMarks();
+      });
     }
 
     // ── Links and notes ──────────────────────────────────────────────────────────────────────────────────────
@@ -1017,16 +1299,17 @@
         img.src = await blobUrl(path);
         await img.decode();
         const canvas = document.createElement('canvas');
-        canvas.width = 120;
-        canvas.height = 180;
-        const scale = Math.max(120 / img.naturalWidth, 180 / img.naturalHeight);
+        canvas.width = 96;
+        canvas.height = 144;
+        const scale = Math.max(96 / img.naturalWidth, 144 / img.naturalHeight);
         const w = img.naturalWidth * scale;
         const h = img.naturalHeight * scale;
         const g = canvas.getContext('2d');
         g.fillStyle = '#fff';
-        g.fillRect(0, 0, 120, 180);
-        g.drawImage(img, (120 - w) / 2, (180 - h) / 2, w, h);
-        return canvas.toDataURL('image/jpeg', 0.72);
+        g.fillRect(0, 0, 96, 144);
+        g.drawImage(img, (96 - w) / 2, (144 - h) / 2, w, h);
+        const webp = canvas.toDataURL('image/webp', 0.6);
+        return webp.startsWith('data:image/webp') ? webp : canvas.toDataURL('image/jpeg', 0.7);
       } catch {
         return null;
       }
@@ -1051,9 +1334,12 @@
         const key = B.identifier ? 'id:' + B.identifier : 'file:' + file.id;
         const known = data.books.find((b) => b.key === key) || data.books.find((b) => b.file?.id === file.id && b.title === B.title);
         B.rec = known ? { ...known, key } : { key, spine: 0, frac: 0, pct: 0 };
+        if (gleam.files.remember) { // a key to open it again from the library, another day (Bluegleam 1.0.0 of December 2026 on)
+          try { B.file.key = await gleam.files.remember(file); } catch { /* without: chosen again, as before */ }
+        }
         Object.assign(B.rec, {
           title: B.title || file.name.replace(/\.epub$/i, ''), author: B.authors.slice(0, 2).join(', '), file: B.file, at: Date.now(),
-          cover: B.rec.cover || await thumbnail(B.cover),
+          cover: B.rec.cover && B.rec.cover.length < 7000 ? B.rec.cover : await thumbnail(B.cover) || B.rec.cover || null,
         });
         B.title = B.rec.title;
         drawContents();
@@ -1067,6 +1353,22 @@
       } finally {
         loading(false);
       }
+    }
+    /** a book of the library: opened again with its key; chosen in Bluegleam's Open window when it has none or is gone */
+    async function resume(book) {
+      if (book.file?.key && gleam.files.reopen) {
+        let file = null;
+        loading(true);
+        try {
+          file = await gleam.files.reopen(book.file.key);
+        } catch {
+          gleam.ui.toast(t('gone', { name: book.file.name || book.title || '' }));
+        } finally {
+          loading(false);
+        }
+        if (file) return openBook(file);
+      }
+      return choose();
     }
     async function choose() {
       try {
@@ -1143,7 +1445,7 @@
         open.append(cover, meta);
         open.title = book.file?.name || '';
         // the open book comes back at once; another one is given again by the user (the app keeps no file)
-        open.addEventListener('click', () => (B && B.rec.key === book.key ? (showReader(), relayout()) : choose()));
+        open.addEventListener('click', () => (B && B.rec.key === book.key ? (showReader(), relayout()) : resume(book)));
         const forget = document.createElement('button');
         forget.type = 'button';
         forget.className = 'shelf-forget';
@@ -1257,6 +1559,9 @@
     const selected = () => { const s = shadow.getSelection ? shadow.getSelection() : document.getSelection(); return !!(s && !s.isCollapsed && String(s).trim()); };
     view.addEventListener('click', (e) => {
       $('textbox').hidden = true;
+      const mark = !selected() && e.composedPath().find((n) => n instanceof Element && n.matches('mark.bk-mark'));
+      if (mark) { showPop(mark.getBoundingClientRect(), { id: Number(mark.dataset.mark) }); return; }
+      if (popFor?.id) hidePop();
       const link = e.composedPath().find((n) => n instanceof Element && n.hasAttribute('data-href'));
       if (link) { e.preventDefault(); follow(link); return; }
       if (swiped || down?.moved || pinchedNow() || prefs.flow !== 'paged' || selected()) return;
@@ -1364,7 +1669,7 @@
     // ── Start ────────────────────────────────────────────────────────────────────────────────────────────────
     for (const el of document.querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t);
     $('lib-title').textContent = t('yourBooks');
-    $('lib-hint').textContent = t('resumeHint');
+    $('lib-hint').textContent = t(gleam.files.reopen ? 'resumeTap' : 'resumeHint');
     $('lib-open').textContent = t('open');
     $('empty-open').textContent = t('open');
     $('empty-title').textContent = t('emptyTitle');

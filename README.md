@@ -10,7 +10,7 @@ install in a few seconds, each theme a folder — and an example to learn from.
 | 🎨 | [`apps/paint.gleam`](apps/paint.gleam) | **Paint** («Disegno»): pencil, brush, eraser, lines, rectangles, ellipses, fill and colour picker, with undo; opens your pictures and saves them in your files — the example of `gleam.files` |
 | 🕓 | [`apps/clock.gleam`](apps/clock.gleam) | **Clock** («Orologio»): a clock for the desktop, with hands or with digits — a click changes the face, each clock remembers its own. An app made **only of widgets**, and the example of them |
 | 📝 | [`apps/notes.gleam`](apps/notes.gleam) | **Notes**: a tiny list of notes, and the smallest complete example of the format (menu, shortcuts, an asset, a data migration) |
-| 📖 | [`apps/books.gleam`](apps/books.gleam) | **Books** («Libri»): reads your ePub books, turning the pages or scrolling, with the contents on the side and notes over the page; A− A+ (or a pinch) for the size, *Night* for a dark page, the font you like; remembers where you are in each book, from any computer. Opens the zip in the browser and shows each chapter cleaned (no scripts, nothing that leaves the page) |
+| 📖 | [`apps/books.gleam`](apps/books.gleam) | **Books** («Libri»): reads your ePub books, turning the pages or scrolling, with the contents on the side and notes over the page; A− A+ (or a pinch) for the size, *Night* for a dark page, the font you like; highlights, listed next to the contents; remembers where you are in each book, from any computer, and a tap on a book of the library opens it there. Opens the zip in the browser and shows each chapter cleaned (no scripts, nothing that leaves the page) |
 
 Every app speaks English and Italian, follows the light and dark themes of the desktop, and works on phones too.
 
@@ -55,7 +55,8 @@ All of them are made to be played and used with a finger:
   of the screen.
 - **Notes**: one column; the field stays at the top, above the keyboard.
 - **Books**: a tap on the right or left of the page turns it, a swipe too; two fingers apart or together make the
-  text bigger or smaller; the contents cover the page and close when a chapter is chosen.
+  text bigger or smaller; the contents cover the page and close when a chapter is chosen; a long press selects a
+  passage to highlight.
 
 The general rules for phones are in the guide below, under *Phones and tablets*.
 
@@ -180,6 +181,8 @@ const blob = await gleam.files.read(file)                          // its conten
 const text = await gleam.files.read(file, 'text')                  // …or "text", "arrayBuffer", "dataURL"
 const same = await gleam.files.write(file, blob)                   // saves over it (a Blob, a string or an ArrayBuffer)
 const made = await gleam.files.saveAs(blob, { name: 'Drawing.png', types: ['image/*'] }) // Save as: a new file, or null
+const key = await gleam.files.remember(file)                       // a key to open that file again another day (keep it in gleam.data)
+const again = await gleam.files.reopen(key)                        // that file, given to this window again (code "denied": gone)
 
 gleam.on('menu', (action) => { … })          // an item of ☰, a button of the bar or a shortcut was used
 gleam.on('theme', (scheme) => { … })         // the user switched light/dark: "light" | "dark"
@@ -258,7 +261,14 @@ Then, **for as long as that window is open**:
   content stays among the file's versions, in Files.
 
 A new window of the app starts with no files (except `gleam.launch.file`). Keep in `gleam.data` what the app wants to
-remember (tools, settings), not the files: to work on a file again, the user opens it again.
+remember (tools, settings), not the files' contents. To open a file again another day without asking for it (the book
+being read, the last drawing), keep a **key** to it:
+
+- `gleam.files.remember(file)` gives the key of a file given to this window (a short string: keep it in `gleam.data`);
+- `gleam.files.reopen(key)` gives that file to the window again, as long as the user can still read it; when it is gone
+  (deleted, in the trash, no longer shared) it rejects with `code === "denied"`: ask for it with `open()`.
+
+A key opens that one file only, for that user and that app; it can't be made up, and uninstalling the app voids them.
 
 The options of `open` and `saveAs`:
 
@@ -456,7 +466,8 @@ are buttons of the bar (`<bar>`), kept up to date with `gleam.ui.state()` and `g
 7. It works with a finger on a 360 px wide screen (a tap instead of a double click, a long press instead of a right
    click).
 8. Data are read with `gleam.data.get()` and saved with `gleam.data.set()`.
-9. Files come only from `gleam.files.open()`, `gleam.launch.file` and `gleam.files.saveAs()`; `null` (the user gave up)
+9. Files come only from `gleam.files.open()`, `gleam.launch.file`, `gleam.files.saveAs()` and `gleam.files.reopen()` (with a key
+   the app kept); `null` (the user gave up)
    and the error codes are handled; `write` is used only when `file.editable` is true.
 10. If the app opens files from Files, `<opens types="…">` lists their extensions and types.
 11. Colours use the `--gleam-*` variables, so the app works in light and dark themes.
