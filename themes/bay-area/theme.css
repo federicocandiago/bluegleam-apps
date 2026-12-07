@@ -382,3 +382,9 @@ select:not([multiple]):not([size]), [data-scheme="dark"] select:not([multiple]):
 
 /* Messenger: one's own bubbles are of the light aqua, so the ink on them is dark */
 .is-mine .bubble { color: #0d3b3f; }
+
+/* the keys' gradients cover their edge too: a key has a 1px edge of its own (transparent), and a gradient drawn from
+   inside it repeats under that edge — the bottom of the fill showed as a dark line along the top, as if cut */
+.btn, select:not([multiple]):not([size]), .task, .win-buttons button, .win-buttons .win-close { background-origin: border-box !important; }
+/* room between the keys of a bar: they are capsules with a shade, 4px made them touch */
+.toolbar { gap: 8px; }
