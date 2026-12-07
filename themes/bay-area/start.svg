@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Bluegleam's drop for Bay Area: a round of the bay's aqua, softly lit from above, a lighter wave, a white drop -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6e0e2"/><stop offset="1" stop-color="#2f9aa0"/></linearGradient>
+    <linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="disc"><circle cx="32" cy="32" r="32"/></clipPath>
+  </defs>
+  <g clip-path="url(#disc)">
+    <rect width="64" height="64" fill="url(#g)"/>
+    <path d="M0 44c8-5 16-5 24-1s16 5 24 1 12-4 16-2v22H0z" fill="#d3f0f1" opacity=".55"/>
+    <ellipse cx="32" cy="10" rx="30" ry="16" fill="url(#l)"/>
+  </g>
+  <path d="M32 11c-6 8-12 15.5-12 22.5a12 12 0 0 0 24 0C44 26.5 38 19 32 11z" fill="#fff"/>
+  <circle cx="48.5" cy="22" r="3.2" fill="#fff" opacity=".85"/>
+  <circle cx="53.5" cy="29.5" r="1.8" fill="#fff" opacity=".7"/>
+</svg>

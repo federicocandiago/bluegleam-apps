@@ -1,0 +1,20 @@
+# Bay Area — Italian. A theme carries its translations in lang/{locale}.po (gettext): msgid in English, msgstr translated.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: it\n"
+
+msgid "Bay Area"
+msgstr "Bay Area"
+
+msgid "A modern, fresh theme."
+msgstr "Un tema moderno e fresco."
+
+msgid "Soft waves"
+msgstr "Onde morbide"
+
+msgid "Dawn on the Pacific"
+msgstr "Alba sul Pacifico"
+
+msgid "Fog on the bay"
+msgstr "Nebbia sulla baia"

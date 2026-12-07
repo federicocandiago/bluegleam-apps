@@ -1,0 +1,367 @@
+/* Bay Area — a modern, fresh theme: glass and the aqua of the bay's water, by day and by night.
+ * It is made of two parts: Flat's rules first, as they are (its order and air), then a layer of its own at the end
+ * («Bay Area», below), which changes the colours, the glass, the controls and the wallpapers. */
+:root {
+    --gleam-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --gleam-radius: 10px;
+    --gleam-radius-small: 6px;
+    --gleam-blur: 0px;
+    --win-radius: 10px;
+    --win-gloss: none;
+    --win-pad: 0px;
+}
+[data-scheme="light"] {
+    --widget-bg: rgba(255, 255, 255, .92);
+    --widget-border: #dde2ea;
+    --widget-shadow: 0 6px 20px rgba(20, 30, 60, .12);
+    --widget-blur: blur(8px);
+    --widget-radius: 12px;
+    --widget-text: #1f2430;
+    --widget-muted: #667085;
+    --widget-text-shadow: none;
+    --widget-tile: #f1f3f7;
+    --widget-hover: rgba(63, 120, 230, .08);
+    --gleam-text: #1f2430;
+    --gleam-muted: #667085;
+    --gleam-bg: #f5f7fa;
+    --gleam-surface: #ffffff;
+    --gleam-sunken: #eef1f5;
+    --gleam-border: #dde2ea;
+    --gleam-hover: rgba(63, 120, 230, .07);
+    --gleam-selected: rgba(63, 120, 230, .14);
+    --gleam-accent: #3f78e6;
+    --gleam-accent-soft: #e2ecfc;
+    --gleam-shadow: 0 10px 30px rgba(20, 30, 60, .12);
+    --gleam-focus: 0 0 0 3px rgba(63, 120, 230, .3);
+    --gleam-button: #ffffff;
+    --gleam-button-hover: #f2f4f8;
+    --gleam-button-border: #d0d6e0;
+    --gleam-primary: #3f78e6;
+    --gleam-primary-border: #3f78e6;
+    --gleam-card: #ffffff;
+    --gleam-card-border: #dde2ea;
+    --win-frame: #ffffff;
+    --win-frame-inactive: #f7f8fa;
+    --win-border: #d6dbe4;
+    --win-title: #1f2430;
+    --win-title-inactive: #8a93a5;
+    --win-close: #e5484d;
+    --win-shadow: 0 12px 36px rgba(20, 30, 60, .16);
+    --taskbar-bg: rgba(255, 255, 255, .92);
+    --taskbar-text: #1f2430;
+    --task-bg: transparent;
+    --task-active: #e2ecfc;
+    --start-bg: #ffffff;
+    --icon-label: #1f2430;
+}
+[data-scheme="dark"] {
+    --widget-bg: rgba(29, 32, 39, .94);
+    --widget-border: #2e333d;
+    --widget-shadow: 0 6px 20px rgba(0, 0, 0, .4);
+    --widget-blur: blur(8px);
+    --widget-radius: 12px;
+    --widget-text: #e7e9ee;
+    --widget-muted: #9aa2b1;
+    --widget-text-shadow: none;
+    --widget-tile: #252932;
+    --widget-hover: rgba(126, 168, 255, .1);
+    --gleam-text: #e7e9ee;
+    --gleam-muted: #9aa2b1;
+    --gleam-bg: #15171c;
+    --gleam-surface: #1d2027;
+    --gleam-sunken: #121419;
+    --gleam-border: #2e333d;
+    --gleam-hover: rgba(126, 168, 255, .08);
+    --gleam-selected: rgba(126, 168, 255, .16);
+    --gleam-accent: #7ea8ff;
+    --gleam-accent-text: #0a1a33;
+    --gleam-accent-soft: #1d2d4a;
+    --gleam-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+    --gleam-button: #23262e;
+    --gleam-button-hover: #2b2f38;
+    --gleam-button-border: #393e4a;
+    --gleam-primary: #6b98f2;
+    --gleam-primary-border: #6b98f2;
+    --gleam-card: #1d2027;
+    --gleam-card-border: #2e333d;
+    --win-frame: #1d2027;
+    --win-frame-inactive: #191b21;
+    --win-border: #353a45;
+    --win-title: #e7e9ee;
+    --win-title-inactive: #7d8594;
+    --win-close: #e5484d;
+    --win-shadow: 0 12px 36px rgba(0, 0, 0, .5);
+    --taskbar-bg: rgba(24, 26, 31, .94);
+    --taskbar-text: #e7e9ee;
+    --task-active: #22324e;
+    --start-bg: #1d2027;
+    --icon-label: #fff;
+}
+.btn, .icon-btn, input, select, textarea, .segmented label > span, .segmented > a { box-shadow: none !important; text-shadow: none !important; }
+.taskbar::before, .win::before { display: none; }
+/* no glassy inner light on the frame: in the dark it drew a white line along the top edge */
+.win { box-shadow: var(--win-shadow); }
+.win.is-inactive { box-shadow: 0 6px 22px rgba(5, 25, 50, .2); }
+.win-buttons button { background: transparent !important; border-color: transparent !important; color: var(--win-title) !important; }
+.win-buttons .win-close:hover { background: var(--win-close) !important; color: #fff !important; }
+.desktop-icon { text-shadow: none !important; }
+[data-scheme="light"] .desktop-icon span { color: #1f2430; }
+
+/* Buttons: plain and precise — a medium weight, 6px corners, a tint under the pointer, darker when pressed. */
+.btn { border-radius: 6px; font-weight: 500; padding-inline: 16px; transition: background-color .12s, border-color .12s; }
+.btn:not(.is-primary):not(.is-danger):hover { background: var(--gleam-button-hover); border-color: color-mix(in srgb, var(--gleam-accent) 45%, var(--gleam-button-border)); }
+.btn:active { filter: brightness(.94); }
+.btn.is-primary { color: #fff; }
+.btn.is-primary:hover { filter: brightness(1.08); }
+.btn.is-danger { background: #e5484d; border-color: #e5484d; }
+[data-scheme="dark"] .btn.is-primary { color: #0a1a33; }
+[data-scheme="dark"] .btn.is-danger { color: #fff; background: #d93f45; border-color: #d93f45; }
+
+/* ── 2026: illustrated wallpaper, its own window frame and type ─────────────────────── */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400 600; font-display: swap; src: url(Inter.woff2) format("woff2"); }
+/* Flat, proposal: contemporary and quiet — one surface per window, hairlines, a soft shadow, Inter */
+:root { --gleam-font: Inter, system-ui, sans-serif; --gleam-radius: 8px; --gleam-radius-small: 6px; --win-radius: 12px; --win-pad: 0px; }
+[data-scheme="light"] {
+    --gleam-text: #161a22; --gleam-muted: #687083; --gleam-bg: #ffffff; --gleam-surface: #ffffff; --gleam-sunken: #f6f7f9; --gleam-border: #e6e8ec;
+    --gleam-hover: rgba(22, 26, 34, .045); --gleam-selected: rgba(47, 111, 237, .1); --gleam-accent: #2f6fed; --gleam-accent-soft: #e8f0fe;
+    --gleam-button: #ffffff; --gleam-button-hover: #f6f7f9; --gleam-button-border: #dcdfe5; --gleam-primary: #2f6fed; --gleam-primary-border: #2f6fed;
+    --win-frame: #ffffff; --win-frame-inactive: #ffffff; --win-border: rgba(22, 26, 34, .1); --win-title: #161a22; --win-title-inactive: #8a91a2; --win-gloss: none;
+    --win-shadow: 0 24px 60px -12px rgba(22, 26, 34, .25), 0 6px 16px -6px rgba(22, 26, 34, .12);
+    --taskbar-bg: rgba(255, 255, 255, .78); --taskbar-text: #161a22; --task-bg: transparent; --task-active: rgba(22, 26, 34, .06); --start-bg: rgba(255, 255, 255, .97); --icon-label: #161a22;
+}
+[data-scheme="dark"] {
+    --gleam-text: #e7e9ee; --gleam-muted: #8b92a3; --gleam-bg: #17191e; --gleam-surface: #1c1f25; --gleam-sunken: #131519; --gleam-border: #2a2e36;
+    --gleam-hover: rgba(255, 255, 255, .05); --gleam-selected: rgba(110, 168, 255, .16); --gleam-accent: #6ea8ff; --gleam-accent-text: #06183a; --gleam-accent-soft: #1c2c48;
+    --gleam-button: #1f2229; --gleam-button-hover: #262a32; --gleam-button-border: #30353e; --gleam-primary: #6ea8ff; --gleam-primary-border: #6ea8ff;
+    --win-frame: #17191e; --win-frame-inactive: #17191e; --win-border: rgba(255, 255, 255, .09); --win-title: #e7e9ee; --win-title-inactive: #7b8293; --win-gloss: none;
+    --win-shadow: 0 24px 60px -10px rgba(0, 0, 0, .6), 0 0 0 1px rgba(0, 0, 0, .4);
+    --taskbar-bg: rgba(23, 25, 30, .8); --taskbar-text: #e7e9ee; --task-bg: transparent; --task-active: rgba(255, 255, 255, .08); --start-bg: rgba(23, 25, 30, .97); --icon-label: #f2f3f6;
+}
+.win { box-shadow: var(--win-shadow) !important; overflow: hidden; }
+.win::before { display: none; }
+.win-title { height: 38px; padding: 0 4px 0 12px; border-bottom: 1px solid var(--gleam-border); }
+.win-title img { width: 16px; height: 16px; }
+.win-title h2 { font-size: 13px; font-weight: 600; text-shadow: none; }
+.win-buttons { gap: 2px; }
+.win-buttons button, .win-buttons .win-close { width: 30px; height: 28px; color: var(--gleam-muted); background: none !important; border: 0; border-radius: 7px; }
+.win-buttons button:hover { color: var(--gleam-text); background: var(--gleam-hover) !important; }
+.win-buttons .win-close:hover { color: #fff; background: #e5484d !important; }
+.win-body { border: 0; border-radius: 0; }
+/* the bar is taller here: said as the desktop's --taskbar-height, so the windows, the menus and the toasts stop at its edge
+ * instead of sliding 8px under it (on a phone, with the bar on top, it covered the title of the window in front) */
+:root { --taskbar-height: 52px; }
+.taskbar { border-top: 1px solid var(--win-border); box-shadow: none; backdrop-filter: blur(20px) saturate(1.8); }
+.taskbar::before { display: none; }
+.task { border: 0; border-radius: 8px; box-shadow: none; }
+.task.is-active { box-shadow: inset 0 -2px 0 var(--gleam-accent); border-radius: 8px 8px 2px 2px; }
+.task span { text-shadow: none; }
+[data-scheme="light"] .desktop-icon { text-shadow: 0 0 6px rgba(255, 255, 255, .9); font-weight: 500; }
+[data-scheme="dark"] .desktop-icon { text-shadow: 0 1px 3px rgba(0, 0, 0, .7); }
+.btn { border-radius: 8px; box-shadow: 0 1px 1px rgba(22, 26, 34, .04); font-weight: 500; }
+.btn.is-primary { color: #fff; background: var(--gleam-primary); border-color: var(--gleam-primary-border); text-shadow: none; box-shadow: 0 1px 2px rgba(47, 111, 237, .3); }
+[data-scheme="dark"] .btn.is-primary { color: #06183a; }
+
+/* quieter window titles: a softer ink, a lighter weight, no glow */
+[data-scheme="light"] { --win-title: #2a2f3a; }
+[data-scheme="dark"] { --win-title: #c9ced8; }
+.win-title h2, .task span { font-weight: 500; text-shadow: none !important; }
+
+/* the taskbar, flat to the end: Start is the drop drawn flat (no glossy orb, no glow), a tint under the pointer instead
+ * of a white veil, the open app marked by a short line of the accent, no shadow under the clock */
+.start-button { width: 48px; height: 40px; border-radius: 8px; transition: background-color .12s; }
+.start-button img { visibility: hidden; }
+.start-button::before { content: ""; position: absolute; inset: 0; margin: auto; width: 30px; height: 30px; background: url(start.svg) center / contain no-repeat; transition: transform .12s; }
+.start-button:hover, .start-button[aria-expanded="true"] { background: var(--gleam-hover); }
+.start-button:active::before { transform: scale(.92); }
+body.layout-mac .start-button { width: 30px; height: 26px; border-radius: 6px; }
+body.layout-mac .start-button::before { width: 20px; height: 20px; }
+.task, .tray-button { transition: background-color .12s; }
+/* every window a tile a tone darker than the bar, no edge; under the pointer a tone more; the one in front a tone more
+ * still, with a line of the accent under it: as wide as the tile, 3px below it, rounded. The row of windows is as tall
+ * as the bar, so the line isn't cut by its scrolling */
+[data-scheme="light"] .taskbar { --flat-task: rgba(22, 26, 34, .045); --flat-task-hover: rgba(22, 26, 34, .07); --task-active: rgba(22, 26, 34, .09); }
+[data-scheme="dark"] .taskbar { --flat-task: rgba(255, 255, 255, .05); --flat-task-hover: rgba(255, 255, 255, .08); --task-active: rgba(255, 255, 255, .11); }
+.tasks { padding-block: 9px; }
+.task { background: var(--flat-task); box-shadow: none; border-radius: 8px; }
+.task:hover { background: var(--flat-task-hover); }
+.task.is-active { background: var(--task-active); box-shadow: none; border-radius: 8px; }
+.task.is-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 3px; border-radius: 3px; background: var(--gleam-accent); }
+/* on a phone the bar is as tall as the other themes' (it holds only icons, and every pixel it takes is the window's):
+ * the tile 30px tall, as much room above it as under it — in the middle of the bar, in line with Start and the bell —
+ * the line 2px under it */
+@media (max-width: 720px) {
+    :root { --taskbar-height: 44px; }
+    .tasks { padding-block: 5px; }
+    .task { height: 30px; }
+    .task.is-active::after { bottom: -5px; }
+}
+.tray-button:hover { background: var(--gleam-hover); }
+.tray { border-left: 0; }
+.clock, .task span { text-shadow: none !important; }
+.clock-button .clock-icon { filter: none; }
+/* the same with the bar on top or the Mac way: a hairline, no shadow under the app's name, the dock flat too */
+body.layout-top .taskbar, body.layout-mac .taskbar { border-bottom-color: var(--win-border); }
+body.layout-mac .menubar-app { text-shadow: none; font-weight: 600; }
+body.layout-mac .dock { border-color: var(--win-border); box-shadow: 0 10px 30px -8px rgba(22, 26, 34, .25); }
+.dock-item img { filter: none; }
+.dock-item.is-running::after { background: var(--gleam-accent); box-shadow: none; }
+.dock-item.is-many::after { box-shadow: 8px 0 0 var(--gleam-accent); }
+
+/* a photo of the user's as the wallpaper: the names under the icons on a small flat label (a tint, no shadow), light by
+   day and dark by night, readable on any photo; the theme's own wallpapers keep them bare */
+.desktop.wp-photo .desktop-icon span { padding: 1px 7px; border-radius: 6px; text-shadow: none !important; }
+[data-scheme="light"] .desktop.wp-photo .desktop-icon span { color: #161a22; background: rgba(255, 255, 255, .78); }
+[data-scheme="dark"] .desktop.wp-photo .desktop-icon span { color: #f2f3f6; background: rgba(23, 25, 30, .62); }
+
+
+/* ══ Bay Area ════════════════════════════════════════════════════════════════════════════════════════════════════
+ * On Flat's base: the windows' frames, the bar, the menus, the apps' side columns and top bars are frosted glass, with
+ * a hairline where they meet the page; corners rounder; the colour of the bay's water, an aqua (#85CED1), as a fill
+ * with dark ink on it. The controls are capsules of liquid glass. Wallpapers of its own, drawn in SVG: soft waves,
+ * dawn on the Pacific, fog on the bay — blues, aquas, sand and peach, no violet. */
+.wp-waves { background: url(wp-waves-light.svg) center / cover no-repeat; }
+[data-scheme="dark"] .wp-waves { background-image: url(wp-waves-dark.svg); }
+.wp-dawn { background: url(wp-dawn-light.svg) center / cover no-repeat; }
+[data-scheme="dark"] .wp-dawn { background-image: url(wp-dawn-dark.svg); }
+.wp-bay { background: url(wp-bay-light.svg) center / cover no-repeat; }
+[data-scheme="dark"] .wp-bay { background-image: url(wp-bay-dark.svg); }
+/* rounder: the windows 18, the boxes and menus 14, the small things 10, a control 12; what sits in a groove has the
+   groove's radius less its padding, so that the curves run side by side */
+:root { --gleam-radius: 14px; --gleam-radius-small: 10px; --win-radius: 18px; --gleam-blur: 24px; }
+[data-scheme="light"] {
+    --gleam-text: #15232b; --gleam-muted: #5c6c76; --gleam-bg: #f5f8f9; --gleam-surface: #ffffff; --gleam-sunken: #eef3f4; --gleam-border: #dfe8ea;
+    --gleam-hover: rgba(21, 35, 43, .05); --gleam-selected: rgba(133, 206, 209, .32); --gleam-accent: #85ced1; --gleam-accent-text: #0d3b3f; --gleam-accent-soft: #e4f5f6; --gleam-link: #2f86a6;
+    --gleam-focus: 0 0 0 3px rgba(133, 206, 209, .65);
+    --gleam-button: radial-gradient(130% 95% at 50% 0%, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0) 62%), linear-gradient(rgba(255, 255, 255, .78), rgba(236, 244, 246, .58)); --gleam-button-hover: radial-gradient(130% 95% at 50% 0%, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 62%), linear-gradient(rgba(255, 255, 255, .9), rgba(240, 247, 248, .72)); --gleam-button-border: rgba(16, 52, 60, .1);
+    --gleam-primary: radial-gradient(130% 95% at 50% 0%, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 62%), linear-gradient(rgba(150, 215, 218, .92), rgba(118, 196, 200, .86)); --gleam-primary-border: transparent;
+    --bay-key-shade: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -1px 2px rgba(255, 255, 255, .55), inset 0 0 0 1px rgba(255, 255, 255, .45), 0 0 0 .5px rgba(16, 52, 60, .16), 0 1px 3px rgba(16, 52, 60, .1);
+    --bay-aqua-shade: inset 0 1px 0 rgba(255, 255, 255, .8), inset 0 -1px 3px rgba(255, 255, 255, .4), inset 0 0 0 1px rgba(255, 255, 255, .25), 0 0 0 .5px rgba(30, 120, 125, .32), 0 2px 6px -2px rgba(30, 120, 125, .4);
+    --bay-key-down: linear-gradient(rgba(222, 232, 235, .85), rgba(236, 242, 243, .75)); --bay-aqua-down: linear-gradient(rgba(112, 188, 192, .95), rgba(132, 204, 207, .9)); --bay-down-shade: inset 0 1px 3px rgba(16, 52, 60, .2), 0 0 0 .5px rgba(16, 52, 60, .16);
+    --bay-task: radial-gradient(130% 95% at 50% 0%, rgba(255, 255, 255, .8), rgba(255, 255, 255, 0) 62%), linear-gradient(rgba(255, 255, 255, .7), rgba(255, 255, 255, .42));
+    --win-frame: rgba(250, 252, 253, .68); --win-frame-inactive: rgba(246, 249, 250, .6); --win-border: rgba(255, 255, 255, .75); --win-title: #15232b; --win-title-inactive: #84949c;
+    --win-shadow: 0 30px 70px -18px rgba(16, 52, 60, .32), 0 8px 20px -8px rgba(16, 52, 60, .16), 0 0 0 1px rgba(16, 52, 60, .1);
+    --taskbar-bg: linear-gradient(rgba(255, 255, 255, .78), rgba(240, 247, 248, .64)); --taskbar-text: #15232b; --start-bg: rgba(250, 252, 253, .86); --icon-label: #15232b;
+    --widget-bg: rgba(255, 255, 255, .68); --widget-border: rgba(255, 255, 255, .8); --widget-blur: blur(20px) saturate(1.6); --widget-radius: 20px;
+    --widget-shadow: 0 14px 34px -12px rgba(16, 52, 60, .3), 0 0 0 1px rgba(16, 52, 60, .08);
+}
+[data-scheme="dark"] {
+    --gleam-text: #e8f1f2; --gleam-muted: #91a3a9; --gleam-bg: #10171b; --gleam-surface: #172126; --gleam-sunken: #0c1215; --gleam-border: #26343a;
+    --gleam-hover: rgba(255, 255, 255, .06); --gleam-selected: rgba(133, 206, 209, .2); --gleam-accent: #85ced1; --gleam-accent-text: #06292b; --gleam-accent-soft: #173a3d; --gleam-link: #9fd8f0;
+    --gleam-focus: 0 0 0 3px rgba(133, 206, 209, .4);
+    --gleam-button: radial-gradient(130% 95% at 50% 0%, rgba(255, 255, 255, .13), rgba(255, 255, 255, 0) 62%), linear-gradient(rgba(255, 255, 255, .11), rgba(255, 255, 255, .04)); --gleam-button-hover: radial-gradient(130% 95% at 50% 0%, rgba(255, 255, 255, .17), rgba(255, 255, 255, 0) 62%), linear-gradient(rgba(255, 255, 255, .15), rgba(255, 255, 255, .07)); --gleam-button-border: rgba(255, 255, 255, .08);
+    --gleam-primary: radial-gradient(130% 95% at 50% 0%, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 62%), linear-gradient(rgba(160, 222, 225, .95), rgba(116, 194, 198, .9)); --gleam-primary-border: transparent;
+    --bay-key-shade: inset 0 1px 0 rgba(255, 255, 255, .18), inset 0 0 0 1px rgba(255, 255, 255, .07), 0 0 0 .5px rgba(0, 0, 0, .55), 0 1px 3px rgba(0, 0, 0, .35);
+    --bay-aqua-shade: inset 0 1px 0 rgba(255, 255, 255, .65), inset 0 -1px 3px rgba(255, 255, 255, .28), 0 0 0 .5px rgba(0, 0, 0, .5), 0 2px 6px -2px rgba(0, 0, 0, .55);
+    --bay-key-down: linear-gradient(rgba(0, 0, 0, .2), rgba(0, 0, 0, .12)); --bay-aqua-down: linear-gradient(rgba(100, 174, 178, .95), rgba(120, 193, 197, .92)); --bay-down-shade: inset 0 1px 3px rgba(0, 0, 0, .45), 0 0 0 .5px rgba(0, 0, 0, .55);
+    --bay-task: radial-gradient(130% 95% at 50% 0%, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 62%), linear-gradient(rgba(255, 255, 255, .12), rgba(255, 255, 255, .05));
+    --win-frame: rgba(22, 32, 37, .7); --win-frame-inactive: rgba(19, 27, 31, .66); --win-border: rgba(255, 255, 255, .1); --win-title: #e8f1f2; --win-title-inactive: #7b8d93;
+    --win-shadow: 0 30px 70px -14px rgba(0, 0, 0, .65), 0 0 0 1px rgba(0, 0, 0, .45);
+    --taskbar-bg: linear-gradient(rgba(28, 40, 46, .8), rgba(16, 23, 27, .74)); --taskbar-text: #e8f1f2; --start-bg: rgba(22, 32, 37, .88); --icon-label: #f0f6f7;
+    --widget-bg: rgba(22, 32, 37, .7); --widget-border: rgba(255, 255, 255, .08); --widget-blur: blur(20px) saturate(1.4); --widget-radius: 20px;
+    --widget-shadow: 0 14px 34px -12px rgba(0, 0, 0, .6), 0 0 0 1px rgba(0, 0, 0, .4);
+}
+/* glass: the frames, the bar and the menus let the wallpaper through, blurred; a soft light on the window's title */
+.win { backdrop-filter: blur(var(--gleam-blur)) saturate(1.7); -webkit-backdrop-filter: blur(var(--gleam-blur)) saturate(1.7); }
+[data-scheme="light"] { --bay-chrome: rgba(255, 255, 255, .46); --bay-line: rgba(16, 52, 60, .09); }
+[data-scheme="dark"] { --bay-chrome: rgba(14, 22, 26, .4); --bay-line: rgba(0, 0, 0, .34); }
+.win-title { background: var(--bay-chrome); border-bottom: 1px solid var(--bay-line); }
+.win-title h2 { font-weight: 600; }
+.taskbar { backdrop-filter: blur(26px) saturate(1.8); -webkit-backdrop-filter: blur(26px) saturate(1.8); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75); }
+[data-scheme="dark"] .taskbar { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08); }
+[data-scheme="light"] .taskbar { --flat-task: rgba(21, 35, 43, .05); --flat-task-hover: rgba(21, 35, 43, .08); --task-active: rgba(133, 206, 209, .3); }
+[data-scheme="dark"] .taskbar { --flat-task: rgba(255, 255, 255, .06); --flat-task-hover: rgba(255, 255, 255, .09); --task-active: rgba(133, 206, 209, .2); }
+.start-menu, .notify-panel, .clock-panel { backdrop-filter: blur(26px) saturate(1.7); -webkit-backdrop-filter: blur(26px) saturate(1.7); }
+/* the apps' side columns, frosted: where an app has one (.split > .sidebar), its page lets the window's glass through
+   there, under a light veil; its bars and its content stay solid, to read and work on */
+.win-body, .win-body iframe { background: transparent; }
+body.app:has(> .split > .sidebar) { background: transparent; }
+body.app:has(> .split > .sidebar) > :not(.split):not(.toolbar):not(dialog):not(script):not(template) { background-color: var(--gleam-bg); }
+body.app:has(> .split > .sidebar) > .toolbar { background: var(--bay-chrome); border-bottom-color: var(--bay-line); }
+/* the apps with a bar at the top and no side column (Text editor, Sheets…): the bar of the same glass, so that it and the
+   window's title are one band; the rest of the page solid, where the app does not colour it itself (no weight: :where) */
+:where(body.app:has(> .toolbar):not(:has(> .split > .sidebar))) { background: transparent; }
+:where(body.app:has(> .toolbar):not(:has(> .split > .sidebar))) > :where(:not(.toolbar):not(dialog):not(script):not(template)) { background-color: var(--gleam-bg); }
+body.app:has(> .toolbar) > .toolbar { background: var(--bay-chrome); border-bottom-color: var(--bay-line); }
+.split > .sidebar { background: var(--bay-chrome); border-right-color: var(--bay-line); }
+.split > .sidebar ~ * { background-color: var(--gleam-bg); }
+/* the windows' buttons: plain signs on small rounds of glass, all three alike */
+.win-buttons { gap: 8px; padding-right: 6px; }
+.win-buttons button, .win-buttons .win-close { width: 22px; height: 22px; border-radius: 50%; color: var(--gleam-muted) !important;
+    background: linear-gradient(rgba(255, 255, 255, .9), rgba(255, 255, 255, .5)) !important; border: 1px solid rgba(16, 52, 60, .13) !important; }
+.win-buttons svg { width: 9px; height: 9px; }
+.win-buttons button:hover { color: var(--gleam-text) !important; background: #ffffff !important; }
+.win-buttons .win-close:hover { color: #fff !important; background: linear-gradient(#ef7a6a, #d9534a) !important; border-color: #c9463e !important; }
+[data-scheme="dark"] .win-buttons button, [data-scheme="dark"] .win-buttons .win-close { background: linear-gradient(rgba(255, 255, 255, .15), rgba(255, 255, 255, .05)) !important; border-color: rgba(255, 255, 255, .1) !important; }
+[data-scheme="dark"] .win-buttons button:hover { background: rgba(255, 255, 255, .2) !important; }
+@media (max-width: 720px) { body.shell .win-buttons button, body.shell .win-buttons .win-close { width: 30px; height: 30px; } }
+/* the buttons: see «the keys» below */
+
+/* the bar of the apps (as tall as the standard one): light glass, the windows' tiles bare; the one in front a key of
+   glass, as the buttons (no line under it); the Mac layout's menu bar and Dock of the same glass */
+[data-scheme="light"] { --taskbar-bg: linear-gradient(rgba(255, 255, 255, .62), rgba(244, 250, 251, .46)); }
+[data-scheme="dark"] { --taskbar-bg: linear-gradient(rgba(30, 44, 50, .62), rgba(16, 23, 27, .56)); }
+[data-scheme="light"] .taskbar { --flat-task: transparent; --flat-task-hover: rgba(255, 255, 255, .4); --task-active: var(--bay-task); }
+[data-scheme="dark"] .taskbar { --flat-task: transparent; --flat-task-hover: rgba(255, 255, 255, .06); --task-active: var(--bay-task); }
+:root { --taskbar-height: 44px; }
+.tasks { padding-block: 0; }
+.task { border: 1px solid transparent; border-radius: 999px; padding-inline: 12px 8px; }
+.task .count { color: #15232b; background: rgba(21, 35, 43, .1); }
+[data-scheme="dark"] .task .count { color: #e8f1f2; background: rgba(255, 255, 255, .12); }
+.task.is-active { border-radius: 999px; border-color: transparent; box-shadow: var(--bay-key-shade); }
+.task .count { border-radius: 999px; }
+.start-button, .tray-button, .clock-button { border-radius: 999px; }
+.task.is-active::after { display: none; }
+body.layout-mac .taskbar { background: linear-gradient(rgba(255, 255, 255, .55), rgba(250, 253, 253, .42)); box-shadow: inset 0 -1px 0 rgba(16, 52, 60, .06); }
+[data-scheme="dark"] body.layout-mac .taskbar { background: linear-gradient(rgba(30, 44, 50, .58), rgba(16, 23, 27, .5)); box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .3); }
+body.layout-mac .dock { background: linear-gradient(rgba(255, 255, 255, .55), rgba(244, 250, 251, .4)); backdrop-filter: blur(26px) saturate(1.8); -webkit-backdrop-filter: blur(26px) saturate(1.8);
+    border-color: rgba(255, 255, 255, .7); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 12px 30px -10px rgba(16, 52, 60, .3); }
+[data-scheme="dark"] body.layout-mac .dock { background: linear-gradient(rgba(30, 44, 50, .6), rgba(16, 23, 27, .5)); border-color: rgba(255, 255, 255, .08); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 12px 30px -10px rgba(0, 0, 0, .6); }
+
+/* ── the keys: every control of one material, the Mac way — a capsule of liquid glass: translucent and blurred, a
+   bright gloss at the top that fades down, a rim of light inside instead of a border, a soft shade under it; clear
+   glass for the plain ones, aqua glass for the main one and for the choice made; pressed, it squeezes a little and
+   goes in. Pop-up menus are keys too; fields and the grooves of the choices sit a little in, the only hollow things ── */
+.btn { border-radius: 999px; border: 1px solid transparent; background: var(--gleam-button); box-shadow: var(--bay-key-shade) !important;
+    backdrop-filter: blur(12px) saturate(1.8); -webkit-backdrop-filter: blur(12px) saturate(1.8); transition: background .15s, box-shadow .15s, transform .12s; }
+.btn:not(.is-primary):not(.is-danger):hover { background: var(--gleam-button-hover); border-color: transparent; }
+.btn:active, .btn:not(.is-primary):not(.is-danger):active { background: var(--bay-key-down); box-shadow: var(--bay-down-shade) !important; filter: none; transform: scale(.97); }
+[data-motion="reduced"] .btn { backdrop-filter: none; -webkit-backdrop-filter: none; transition: none; }
+[data-motion="reduced"] .btn:active { transform: none; }
+.btn.is-primary, [data-scheme="dark"] .btn.is-primary { color: #0d3b3f; background: var(--gleam-primary); border-color: transparent; box-shadow: var(--bay-aqua-shade) !important; }
+.btn.is-primary:hover { filter: brightness(1.04); }
+.btn.is-primary:active { background: var(--bay-aqua-down); box-shadow: var(--bay-down-shade) !important; }
+.btn.is-danger, [data-scheme="dark"] .btn.is-danger { color: #fff; background: radial-gradient(130% 95% at 50% 0%, rgba(255, 255, 255, .45), rgba(255, 255, 255, 0) 62%), linear-gradient(rgba(238, 104, 110, .95), rgba(214, 58, 64, .92)); border-color: transparent;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), inset 0 0 0 1px rgba(255, 255, 255, .15), 0 0 0 .5px rgba(120, 20, 25, .4), 0 2px 6px -2px rgba(160, 30, 36, .45) !important; }
+.btn.is-small { padding-inline: 12px; }
+.icon-btn { border-radius: 999px; }
+.segmented { padding: 3px; gap: 2px; border: 0; border-radius: 999px; background: rgba(16, 52, 60, .06); box-shadow: inset 0 1px 2px rgba(16, 52, 60, .14), inset 0 -1px 0 rgba(255, 255, 255, .6); overflow: visible; }
+.segmented label > span, .segmented > a { border: 0 !important; border-radius: 999px; background: transparent; padding: 4px 14px; }
+.segmented label + label > span, .segmented > a + a { border-left: 0 !important; }
+.segmented label:hover > input:not(:checked) + span, .segmented > a:not(.is-on):not([aria-current="page"]):not([aria-selected="true"]):hover { background: rgba(255, 255, 255, .55); }
+.segmented input:checked + span, .segmented > a:is(.is-on, [aria-current="page"], [aria-selected="true"]) { color: #0d3b3f; background: var(--gleam-primary);
+    box-shadow: 0 0 0 1px var(--gleam-primary-border), var(--bay-aqua-shade) !important; }
+[data-scheme="dark"] .segmented { background: rgba(0, 0, 0, .24); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .45), inset 0 -1px 0 rgba(255, 255, 255, .05); }
+[data-scheme="dark"] .segmented label:hover > input:not(:checked) + span, [data-scheme="dark"] .segmented > a:not(.is-on):not([aria-current="page"]):not([aria-selected="true"]):hover { background: rgba(255, 255, 255, .06); }
+.switch input { background: rgba(16, 52, 60, .12); box-shadow: inset 0 1px 2px rgba(16, 52, 60, .2); }
+.switch input:checked { background: var(--gleam-primary); box-shadow: inset 0 1px 2px rgba(16, 90, 95, .25), 0 0 0 1px var(--gleam-primary-border); }
+.switch input::after { background: linear-gradient(#ffffff, #f3f7f8 55%, #e8eff1); box-shadow: 0 0 0 1px rgba(16, 52, 60, .12), 0 1px 2px rgba(16, 52, 60, .22); }
+[data-scheme="dark"] .switch input:not(:checked) { background: rgba(0, 0, 0, .3); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .06); }
+[data-scheme="dark"] .switch input:checked { box-shadow: inset 0 1px 2px rgba(0, 0, 0, .25), 0 0 0 1px var(--gleam-primary-border); }
+[data-scheme="dark"] .switch input::after { box-shadow: 0 0 0 1px rgba(0, 0, 0, .3), 0 1px 2px rgba(0, 0, 0, .45); }
+input[type="text"], input[type="email"], input[type="password"], input[type="search"], input[type="number"], input[type="url"], input[type="tel"], select, textarea {
+    border-radius: 14px; border-color: rgba(16, 52, 60, .1); box-shadow: inset 0 1px 2px rgba(16, 52, 60, .09) !important; }
+[data-scheme="dark"] :is(input[type="text"], input[type="email"], input[type="password"], input[type="search"], input[type="number"], input[type="url"], input[type="tel"], select, textarea) {
+    border-color: rgba(255, 255, 255, .07); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .35) !important; }
+input[type="search"] { border-radius: 999px; padding-inline: 14px; }
+select:not([multiple]):not([size]), [data-scheme="dark"] select:not([multiple]):not([size]) { border-radius: 999px; padding-left: 14px; border-color: transparent; box-shadow: var(--bay-key-shade) !important; }
+
+/* animations off: no glass blur (for slower devices), so the glass would be a clear pane on what is behind it — the
+   frames, the side columns, the apps' top bars, the bar and the menus turn almost solid instead */
+[data-motion="reduced"][data-scheme="light"] { --win-frame: #f3f7f8; --win-frame-inactive: #eef3f4; --start-bg: #f6f9fa; --taskbar-bg: linear-gradient(#f9fbfc, #eef4f5); }
+[data-motion="reduced"][data-scheme="dark"] { --win-frame: #172126; --win-frame-inactive: #141c20; --start-bg: #172126; --taskbar-bg: linear-gradient(#1c272d, #141c20); }
+[data-motion="reduced"][data-scheme="light"] { --bay-chrome: #eef4f5; }
+[data-motion="reduced"][data-scheme="dark"] { --bay-chrome: #131b1f; }
+[data-motion="reduced"] body.layout-mac .taskbar, [data-motion="reduced"] body.layout-mac .dock { background: var(--taskbar-bg); }
+
+/* Messenger: one's own bubbles are of the light aqua, so the ink on them is dark */
+.is-mine .bubble { color: #0d3b3f; }

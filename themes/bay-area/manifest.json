@@ -1,0 +1,16 @@
+{
+    "name": "Bay Area",
+    "description": "A modern, fresh theme.",
+    "version": "1.0.0",
+    "modes": [
+        "light",
+        "dark"
+    ],
+    "preview": "linear-gradient(150deg, #eaf6f7, #f6ece2 55%, #85ced1 55.5%, #2f9aa0)",
+    "wallpapers": {
+        "waves": "Soft waves",
+        "dawn": "Dawn on the Pacific",
+        "bay": "Fog on the bay"
+    },
+    "type": "theme"
+}

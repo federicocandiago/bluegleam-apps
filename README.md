@@ -17,6 +17,7 @@ Every app speaks English and Italian, follows the light and dark themes of the d
 | | Theme | What it is |
 |---|---|---|
 | 🌐 | [`themes/universe/`](themes/universe/) | **Universe**: white and silver, icons as channel tiles that light up sky blue, round pill buttons, a soft round bar; charcoal by night. Commented line by line: the example of how a theme is made ([the guide](themes/README.md)) |
+| 🌊 | [`themes/bay-area/`](themes/bay-area/) | **Bay Area**: a modern, fresh theme. |
 
 ## Install one
 
@@ -479,3 +480,5 @@ are buttons of the bar (`<bar>`), kept up to date with `gleam.ui.state()` and `g
 [GNU General Public License v3.0](LICENSE) — the apps in this repository, and what you build from them if you share it.
 The Universe theme carries the Nunito font (The Nunito Project Authors), under the
 [SIL Open Font License 1.1](themes/universe/nunito-OFL.txt).
+The Bay Area theme carries the Inter font (The Inter Project Authors), under the
+[SIL Open Font License 1.1](themes/bay-area/inter-OFL.txt).

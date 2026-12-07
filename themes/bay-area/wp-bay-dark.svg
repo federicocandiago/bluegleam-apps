@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1820"/><stop offset="1" stop-color="#1a2f3a"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14303a"/><stop offset="1" stop-color="#09141a"/></linearGradient><filter id="fog" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="26"/></filter><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#sky)"/><path d="M0 520 C 220 430 420 470 640 510 S 1060 420 1260 470 S 1520 440 1600 470 V 760 H0z" fill="#14252e"/><g filter="url(#fog)" fill="#a3c4c9">
+<ellipse cx="400" cy="520" rx="600" ry="70" opacity="0.2"/>
+<ellipse cx="1200" cy="500" rx="600" ry="70" opacity="0.2"/>
+</g><path d="M0 600 C 260 540 520 580 760 610 S 1200 540 1600 590 V 760 H0z" fill="#182c36"/><g filter="url(#fog)" fill="#a3c4c9">
+<ellipse cx="800" cy="640" rx="900" ry="60" opacity="0.18000000000000002"/>
+</g><path d="M0 690 C 300 650 640 680 900 700 S 1360 660 1600 690 V 760 H0z" fill="#1d3440"/><rect y="740" width="1600" height="260" fill="url(#sea)"/><g filter="url(#fog)" fill="#a3c4c9">
+<ellipse cx="600" cy="760" rx="800" ry="40" opacity="0.13999999999999999"/>
+<ellipse cx="1300" cy="790" rx="600" ry="34" opacity="0.12"/>
+</g>
+</svg>
