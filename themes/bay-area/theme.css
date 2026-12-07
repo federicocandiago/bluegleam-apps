@@ -316,6 +316,16 @@ body.app:has(> .toolbar) > .toolbar { background: var(--bay-chrome); border-bott
 .task .count { border-radius: 999px; }
 .start-button, .tray-button, .clock-button { border-radius: 999px; }
 .task.is-active::after { display: none; }
+/* on a phone the tiles hold only the icon: round beads, as Start and the windows' buttons, the one in front a bead of
+   glass; how many windows an app has, a small aqua badge on the icon's corner */
+@media (max-width: 720px) {
+    .tasks { gap: 8px; padding-block: 4px; } /* room for the badge above the bead: the row scrolls, and clips what overflows it */
+    .task { flex: 0 0 34px; width: 34px; min-width: 0; height: 34px; padding: 0; border-radius: 50%; justify-content: center; }
+    .task.is-active { border-radius: 50%; }
+    .task .count { top: -2px; right: -4px; left: auto; min-width: 16px; height: 16px; padding: 0 4px; font-size: 10px; line-height: 16px;
+        color: #0d3b3f; background: #85ced1; box-shadow: 0 0 0 2px rgba(255, 255, 255, .92); }
+    [data-scheme="dark"] .task .count { color: #0d3b3f; background: #85ced1; box-shadow: 0 0 0 2px rgba(16, 23, 27, .92); }
+}
 body.layout-mac .taskbar { background: linear-gradient(rgba(255, 255, 255, .55), rgba(250, 253, 253, .42)); box-shadow: inset 0 -1px 0 rgba(16, 52, 60, .06); }
 [data-scheme="dark"] body.layout-mac .taskbar { background: linear-gradient(rgba(30, 44, 50, .58), rgba(16, 23, 27, .5)); box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .3); }
 body.layout-mac .dock { background: linear-gradient(rgba(255, 255, 255, .55), rgba(244, 250, 251, .4)); backdrop-filter: blur(26px) saturate(1.8); -webkit-backdrop-filter: blur(26px) saturate(1.8);
