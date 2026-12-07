@@ -350,8 +350,9 @@ body.layout-mac .dock { background: linear-gradient(rgba(255, 255, 255, .55), rg
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), inset 0 0 0 1px rgba(255, 255, 255, .15), 0 0 0 .5px rgba(120, 20, 25, .4), 0 2px 6px -2px rgba(160, 30, 36, .45) !important; }
 .btn.is-small { padding-inline: 12px; }
 .icon-btn { border-radius: 999px; }
-.segmented { padding: 3px; gap: 2px; border: 0; border-radius: 999px; background: rgba(16, 52, 60, .06); box-shadow: inset 0 1px 2px rgba(16, 52, 60, .14), inset 0 -1px 0 rgba(255, 255, 255, .6); overflow: visible; }
-.segmented label > span, .segmented > a { border: 0 !important; border-radius: 999px; background: transparent; padding: 4px 14px; }
+.segmented { padding: 0; gap: 0; border: 0; border-radius: 999px; background: rgba(16, 52, 60, .06); box-shadow: inset 0 1px 2px rgba(16, 52, 60, .14), inset 0 -1px 0 rgba(255, 255, 255, .6); overflow: visible; }
+/* a choice as tall as a button (30px), so that a row of keys, of text or of icons, is all of one height */
+.segmented label > span, .segmented > a { box-sizing: border-box; min-height: 30px; border: 0 !important; border-radius: 999px; background: transparent; padding: 4px 14px; }
 .segmented label + label > span, .segmented > a + a { border-left: 0 !important; }
 .segmented label:hover > input:not(:checked) + span, .segmented > a:not(.is-on):not([aria-current="page"]):not([aria-selected="true"]):hover { background: rgba(255, 255, 255, .55); }
 .segmented input:checked + span, .segmented > a:is(.is-on, [aria-current="page"], [aria-selected="true"]) { color: #0d3b3f; background: var(--gleam-primary);
