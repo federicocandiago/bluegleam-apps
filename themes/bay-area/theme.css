@@ -308,7 +308,6 @@ body.app:has(> .toolbar) > .toolbar { background: var(--bay-chrome); border-bott
 [data-scheme="light"] .taskbar { --flat-task: transparent; --flat-task-hover: rgba(255, 255, 255, .4); --task-active: var(--bay-task); }
 [data-scheme="dark"] .taskbar { --flat-task: transparent; --flat-task-hover: rgba(255, 255, 255, .06); --task-active: var(--bay-task); }
 :root { --taskbar-height: 44px; }
-.tasks { padding-block: 0; }
 .task { border: 1px solid transparent; border-radius: 999px; padding-inline: 12px 8px; }
 .task .count { color: #15232b; background: rgba(21, 35, 43, .1); }
 [data-scheme="dark"] .task .count { color: #e8f1f2; background: rgba(255, 255, 255, .12); }
@@ -316,13 +315,15 @@ body.app:has(> .toolbar) > .toolbar { background: var(--bay-chrome); border-bott
 .task .count { border-radius: 999px; }
 .start-button, .tray-button, .clock-button { border-radius: 999px; }
 .task.is-active::after { display: none; }
-/* on a phone the tiles hold only the icon: round beads, as Start and the windows' buttons, the one in front a bead of
-   glass; how many windows an app has, a small aqua badge on the icon's corner */
+/* the row of tiles scrolls, so it clips what goes past its edges: a little room all around, so that the rim and the
+   shade of a tile are always whole (the first one beside Start too) */
+.tasks { padding: 4px; }
+/* on a phone the tiles hold only the icon, oval as on the computer; how many windows an app has, a small aqua badge on
+   the icon's corner */
 @media (max-width: 720px) {
-    .tasks { gap: 8px; padding-block: 4px; } /* room for the badge above the bead: the row scrolls, and clips what overflows it */
-    .task { flex: 0 0 34px; width: 34px; min-width: 0; height: 34px; padding: 0; border-radius: 50%; justify-content: center; }
-    .task.is-active { border-radius: 50%; }
-    .task .count { top: -2px; right: -4px; left: auto; min-width: 16px; height: 16px; padding: 0 4px; font-size: 10px; line-height: 16px;
+    .tasks { gap: 6px; padding: 4px; }
+    .task { padding: 0; justify-content: center; }
+    .task .count { top: -3px; right: 7px; left: auto; min-width: 16px; height: 16px; padding: 0 4px; font-size: 10px; line-height: 16px;
         color: #0d3b3f; background: #85ced1; box-shadow: 0 0 0 2px rgba(255, 255, 255, .92); }
     [data-scheme="dark"] .task .count { color: #0d3b3f; background: #85ced1; box-shadow: 0 0 0 2px rgba(16, 23, 27, .92); }
 }
