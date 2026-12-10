@@ -147,7 +147,7 @@ The parts, in any order inside `<gleam-app>`:
 | `kind` | no | `app` (the default) or `widget`: an app made only of widgets, not on the desktop nor in the Start menu (see *Widgets*). |
 | `<translations>` | yes | One `<lang code="xx">` per language, each a JSON object of texts. One has `default="true"`: it is used when a text is missing in the user's language. Keys **`name`** and **`description`** are required; **`info`** is the longer text of the details and of the "About" box (`\n` for new lines). Every other key is yours: menu labels, buttons, messages. At least `en`; `it` is welcome. |
 | `<icon>` | yes | One inline **SVG**, square `viewBox` (48×48 works well), up to 64 KB. Colourful, glossy, simple; readable at 24 px. |
-| `<window>` | no | Starting size in pixels: width 240–1600, height 160–1200 (default 640×480). |
+| `<window>` | no | Starting size in pixels: width 240–1600, height 160–1200 (default 640×480). `bar="none"`: no bar of Bluegleam on a computer (see *The bar*). |
 | `<opens>` | no | The files the app can open from Files, in `types`, separated by spaces: extensions (`.png`) and types (`image/png`, `image/*`). The app is then offered in **Files › Open with…** for those files (a double click keeps opening them with the desktop's own app). See *Files*. |
 | `<menu>` | no | What ☰ shows (see *The bar*): `<menu label="…">` holding `<item>` and `<separator/>`. The items of the **first** menu are the first level of ☰; each **other** menu is one entry of the first level (with its `icon`) that opens its items. `label` attributes are **translation keys**. An `<item>` has an `action` (a word your script receives), an optional `shortcut` (`F2`, `Ctrl+Z`, `Ctrl+Shift+S`…), an optional `icon` (shown on the first level only), and `target="window"` to run the action in a **new window** of the app (which receives it as `gleam.launch.action`). Up to 8 menus of 30 items. |
 | `<bar>` | no | Buttons of the window's bar, right of the title: up to 6 `<item>` like those of a menu, plus `primary="true"` for the main one (at most one: Save, Send…). Each has an `icon`: the bar shows the words on a computer and the icon on a phone. |
@@ -225,6 +225,11 @@ Every window has the same bar, drawn by Bluegleam, not by the app:
 
 Do not draw another menu bar inside the app. A row of the app's own tools (brushes, colours…) under the bar is
 fine: it is part of the content.
+
+An app that is a program of its own, with its own menu bar (one in the look of an old DOS program, say), takes the
+whole window with `<window … bar="none"/>`: on a computer Bluegleam draws no bar, so no ☰ and no ⚙ (the app's settings stay
+in Applications and in the right click on its icon). The shortcuts of `<menu>` keep working. On a phone the bar stays:
+there it is the only way to ☰, so keep the `<menu>` complete.
 
 Keep the state honest: `gleam.ui.state('redo', { disabled: true })` when there is nothing to redo,
 `{ checked: true }` on the choice in use (a level, a view), `{ hidden: true }` for what makes no sense now (Save
