@@ -7,7 +7,7 @@
   photo was taken and its camera come from the first bytes of the file (EXIF, gleam.files.read with a range) and are
   kept in the app's data. It follows the desktop's theme; the viewer is dark, with round glass keys.
 -->
-<gleam-app id="net.bluegleam.gallery" version="1.0.0" author="Bluegleam">
+<gleam-app id="net.bluegleam.gallery" version="1.0.1" author="Bluegleam">
   <translations>
     <lang code="en" default="true">{
       "name": "Gallery",
@@ -201,9 +201,12 @@ input[type=range]::-moz-range-thumb { width: 13px; height: 13px; border-radius: 
 .tile img.is-in { opacity: 1; }
 .tile:hover img.is-in { filter: brightness(1.06); }
 .tile:focus, .tile:focus-visible { outline: none; } /* the keys move the choice: the outline below shows it */
-#main .tile.is-on { outline: 3px solid var(--gleam-primary); outline-offset: 1px; z-index: 1; } /* (#main: over the theme's own rule for buttons clicked) */
-#main:focus-within .tile.is-on { outline: 3px solid var(--gleam-accent); }
-.tile.is-fav::after { content: "★"; position: absolute; right: 5px; bottom: 2px; color: #ffd84d; font-size: 15px; text-shadow: 0 1px 2px rgba(0, 0, 0, .65); }
+/* the choice: a ring laid over the photo, inside it (a border: the theme takes outlines away from what is clicked;
+   inside, a sticky title or an edge never cuts it) */
+.tile .ring { position: absolute; inset: 0; z-index: 1; border: 3px solid transparent; border-radius: inherit; pointer-events: none; }
+#main .tile.is-on .ring { border-color: var(--gleam-primary); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55); }
+#main:focus-within .tile.is-on .ring { border-color: var(--gleam-accent); }
+.tile.is-fav::after { content: "★"; position: absolute; z-index: 2; right: 5px; bottom: 2px; color: #ffd84d; font-size: 15px; text-shadow: 0 1px 2px rgba(0, 0, 0, .65); }
 .tile.no-thumb::before { content: attr(data-ext); position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 12px; letter-spacing: .06em; }
 .none { padding: 48px 20px; text-align: center; color: var(--muted); }
 
@@ -638,7 +641,7 @@ input[type=range]::-moz-range-thumb { width: 13px; height: 13px; border-radius: 
         img.draggable = false;
         const url = thumbs.get(p.id);
         if (url) { img.src = url; img.className = 'is-in'; } else if (url === null) b.classList.add('no-thumb');
-        b.append(img);
+        b.append(img, el('i', 'ring'));
         return b;
     }
     function render(keep = false) {
