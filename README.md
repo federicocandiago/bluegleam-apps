@@ -12,6 +12,7 @@ install in a few seconds, each theme a folder — and an example to learn from.
 | 📝 | [`apps/notes.gleam`](apps/notes.gleam) | **Notes**: a tiny list of notes, and the smallest complete example of the format (menu, shortcuts, an asset, a data migration) |
 | 📖 | [`apps/books.gleam`](apps/books.gleam) | **Books** («Libri»): reads your ePub books, turning the pages or scrolling, with the contents on the side and notes over the page; A− A+ (or a pinch) for the size, *Night* for a dark page, the font you like; highlights, listed next to the contents; remembers where you are in each book, from any computer, and a tap on a book of the library opens it there. Opens the zip in the browser and shows each chapter cleaned (no scripts, nothing that leaves the page) |
 | 📔 | [`apps/daybook.gleam`](apps/daybook.gleam) | **Diary** («Diario»): a page a day, with the month beside it — the days you wrote stand out, the week of the year at the foot; several diaries, find as you type (the days with the words around them), print, export to Markdown or text, a zen mode with only the page (F9). Its own menu bar, with hot keys and the F keys, drawn in the look of your theme. Your pages stay in one file of your Files, `Journal.diary`: the app asks for it the first time, then opens it by itself |
+| 🎵 | [`apps/gleamp.gleam`](apps/gleamp.gleam) | **Gleamp**: your music and the radio stations of the world, in one player. Give it folders of your Files: it reads the tags of the songs and lays them out by song and by album, with their covers; a long recording (a radio show, an audiobook) starts at once, jumps anywhere and picks up where you left it, with −30, +30 and the speed. A playlist you fill by dragging songs onto it or with a right click: it plays from the top, and each song leaves it once played. A right click on the titles of the columns chooses which ones show. The radio comes from Radio Browser, a free directory of stations (only those on https): search them, keep your favourites with ☆ (or a right click), or add one by its address. When its window is low it becomes a mini player. The example of `<permissions>`: folders to read, and some sites of the web |
 
 Every app speaks English and Italian, follows the light and dark themes of the desktop, and works on phones too.
 
@@ -32,6 +33,11 @@ Every app speaks English and Italian, follows the light and dark themes of the d
 
 A `.gleam` app runs closed in its window: it can't reach the internet, other apps or your messages. It keeps its own
 data, encrypted on the server like everything else in Bluegleam.
+
+An app can ask for more, and only in two ways: whole **folders** of your files, to read, and **some sites of the web**,
+named one by one (or all of them). You see what it asks for before you install it (*The app asks to: …*), and later
+on its page and in its settings; an update that asks for more asks you first. Gleamp asks for both: the folders of
+music you give it, and the Radio Browser directory with the stations' streams.
 
 Your files stay closed to it too, except the ones you give it yourself: a file you choose in Bluegleam's own Open
 window, one you open with the app from **Files › Open with…**, or one you save in Bluegleam's Save as window. Those
@@ -61,6 +67,10 @@ All of them are made to be played and used with a finger:
   passage to highlight.
 - **Diary**: one column, the page under Bluegleam's bar; a tap on the date (or on ▾) shows the month, a tap on a day writes on it;
   the menus are in ☰. In zen mode the arrows for the day before and after sit at the bottom, away from the text.
+- **Gleamp**: three tabs at the bottom, Library, Radio and Search; what plays sits just above them (a swipe sideways
+  goes to the song before or after), a tap opens the player over the whole screen, a swipe down closes it. A phone
+  turned sideways shows the whole app, as a computer does. A long press on a song, an album or a station opens its menu
+  (play, add to the playlist, favourites).
 
 The general rules for phones are in the guide below, under *Phones and tablets*.
 
@@ -84,24 +94,29 @@ example and a checklist.
 
 ## What an app can and cannot do
 
-The app runs in a sandboxed window: a page with no cookies, no network and no access to the site.
+The app runs in a sandboxed window: a page with no cookies, no network and no access to the site — beyond what it
+asks for in `<permissions>` (folders of files, some sites of the web), which the user sees before installing it.
 
 - **It can**
   - draw its interface with HTML, CSS and plain JavaScript (no build step, no frameworks, no modules);
   - keep **one JSON document** per user, saved encrypted on the server (`gleam.data`);
   - **open, read and save the user's files — only those the user chooses for it** in Bluegleam's own Open and
-    Save as windows, or opens with it from Files (`gleam.files`, see *Files* below);
+    Save as windows, or opens with it from Files (`gleam.files`, see *Files* below); with
+    `<permissions><files folders="read"/>`, whole **folders** the user chooses, to read;
+  - play sounds and videos and show pictures **of the user's files** (`gleam.files.url`), a piece at a time;
+  - with `<permissions><web …/>`, **reach the sites it declares** (see *Permissions*);
   - show toasts and confirmations, set its title, fill ☰ and the bar of its window, open another window of itself;
   - ask its own question before its window closes, with OK and Cancel (`gleam.ui.confirmClose(text)`: Paint asks it
     when the drawing has unsaved changes);
   - use its own pictures, sounds and fonts (assets) and texts (translations);
   - follow the desktop's theme, light and dark.
 - **It cannot**
-  - reach the network: `fetch`, `XMLHttpRequest`, WebSocket, WebRTC, external scripts, fonts or images are all
-    blocked;
+  - reach the network beyond the sites it declared: `fetch`, `XMLHttpRequest`, WebSocket, WebRTC, external scripts,
+    fonts or images are all blocked (scripts and fonts from outside always are);
   - read cookies or the storage of the site: `localStorage`, `sessionStorage` and IndexedDB are not available
     (use `gleam.data`);
   - open popups or leave its page (loading another page stops the app);
+  - send a `<form>`: it never submits, so handle the button's `click` (and Enter in its fields) in the script;
   - see any file the user did not give it, other apps, messages, or anything else of the user.
 
 ## The file
@@ -116,6 +131,10 @@ The app runs in a sandboxed window: a page with no cookies, no network and no ac
   <icon><![CDATA[<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">…</svg>]]></icon>
   <window width="640" height="480"/>
   <opens types=".png .jpg image/png image/jpeg"/>
+  <permissions>
+    <files folders="read"/>
+    <web connect="api.example.org" media="*"/>
+  </permissions>
   <menu>
     <menu label="file">
       <item label="new" action="new" icon="new"/>
@@ -152,6 +171,7 @@ The parts, in any order inside `<gleam-app>`:
 | `<icon>` | yes | One inline **SVG**, square `viewBox` (48×48 works well), up to 64 KB. Colourful, glossy, simple; readable at 24 px. |
 | `<window>` | no | Starting size in pixels: width 240–1600, height 160–1200 (default 640×480). `bar="none"`: no bar of Bluegleam on a computer (see *The bar*). |
 | `<opens>` | no | The files the app can open from Files, in `types`, separated by spaces: extensions (`.png`) and types (`image/png`, `image/*`). The app is then offered in **Files › Open with…** for those files (a double click keeps opening them with the desktop's own app). See *Files*. |
+| `<permissions>` | no | What the app asks for beyond its window, shown to the user before it is installed and in its settings: `<files folders="read"/>` (it may be given whole folders) and `<web connect="…" media="…"/>` (the sites it reaches). See *Permissions*. |
 | `<menu>` | no | What ☰ shows (see *The bar*): `<menu label="…">` holding `<item>` and `<separator/>`. The items of the **first** menu are the first level of ☰; each **other** menu is one entry of the first level (with its `icon`) that opens its items. `label` attributes are **translation keys**. An `<item>` has an `action` (a word your script receives), an optional `shortcut` (`F2`, `Ctrl+Z`, `Ctrl+Shift+S`…), an optional `icon` (shown on the first level only), and `target="window"` to run the action in a **new window** of the app (which receives it as `gleam.launch.action`). Up to 8 menus of 30 items. |
 | `<bar>` | no | Buttons of the window's bar, right of the title: up to 6 `<item>` like those of a menu, plus `primary="true"` for the main one (at most one: Save, Send…). Each has an `icon`: the bar shows the words on a computer and the icon on a phone. |
 | `<style>` | no | CSS for the app. |
@@ -187,6 +207,10 @@ const same = await gleam.files.write(file, blob)                   // saves over
 const made = await gleam.files.saveAs(blob, { name: 'Drawing.png', types: ['image/*'] }) // Save as: a new file, or null
 const key = await gleam.files.remember(file)                       // a key to open that file again another day (keep it in gleam.data)
 const again = await gleam.files.reopen(key)                        // that file, given to this window again (code "denied": gone)
+const head = await gleam.files.read(file, 'arrayBuffer', { start: 0, end: 65536 }) // only those bytes (the tags of a song)
+const src = await gleam.files.url(file)                            // an address for <audio>, <video>, <img>: read a piece at a time
+const dir = await gleam.files.openFolder({ types: ['audio/*'] })   // with <files folders="read">: a folder and its files, or null
+
 
 gleam.on('menu', (action) => { … })          // an item of ☰, a button of the bar or a shortcut was used
 gleam.on('theme', (scheme) => { … })         // the user switched light/dark: "light" | "dark"
@@ -208,6 +232,30 @@ await gleam.ui.close()                       // closes this window
 `gleam.data.set()` without `force` is refused (`code === "conflict"`) when another window of the same app saved
 after this one read the data: read again with `gleam.data.get()`, merge, save. For simple apps
 `{ force: true }` (the last save wins) is fine.
+
+## Permissions
+
+An app asks for what it needs beyond its window in `<permissions>`; the user sees it in the window that installs the
+app (*The app asks to: …*), on its page and in its settings. An update that asks for more says so before it is
+installed. Ask only for what the app uses.
+
+```xml
+<permissions>
+  <files folders="read"/>
+  <web connect="*.api.radio-browser.info" media="*"/>
+</permissions>
+```
+
+| Element | What it allows |
+|---|---|
+| `<files folders="read"/>` | `gleam.files.openFolder()`: the user may give the app whole folders, to read (see *Files*). Without it the app gets single files only. |
+| `<web connect="…"/>` | `fetch` and `XMLHttpRequest` to those sites, to ask for data (an API). |
+| `<web media="…"/>` | `<audio>`, `<video>` and `<img>` from those sites (a radio's stream, a station's logo). Nothing else: no scripts, no styles, no fonts. |
+
+Sites are written by name and separated by spaces: `api.example.org` (that one), `*.example.org` (every site under
+it), or `*` (any site). Only `https`. The requests leave from the user's browser, without cookies: an API must allow
+requests from other sites (CORS), as the open ones do. The administrator of a site can turn the web off for every
+Dotgleam (`GLEAM_WEB=false`): the app then works as if it had no `<web>` — keep working without it.
 
 ## The bar
 
@@ -279,6 +327,31 @@ being read, the last drawing), keep a **key** to it:
 
 A key opens that one file only, for that user and that app; it can't be made up, and uninstalling the app voids them.
 
+**A piece of a file.** `gleam.files.read(file, as, { start, end })` reads only the bytes from `start` to `end` (`end`
+excluded, as `Blob.slice`; a negative `start` counts from the end of the file): the tags at the head of a song, the
+last bytes of a recording. The file is never sent whole for that.
+
+**Sounds, videos and pictures.** `gleam.files.url(file)` gives an address of a file given to the window, for
+`<audio>`, `<video>` or `<img>` (also with `crossorigin="anonymous"`, to read the sound in Web Audio). The browser
+reads it a piece at a time, as it plays: a recording of three hours starts at once and jumps anywhere without
+waiting. The address works for 12 hours, only for that file and that app; ask for a new one when it fails
+(`error` on the element).
+
+**Folders** (only with `<permissions><files folders="read"/>`): `gleam.files.openFolder({ types })` shows Bluegleam's
+window to choose a folder. It resolves to the folder, or `null`:
+
+```js
+{ id: 7, name: 'Music', folder: true, truncated: false,
+  files: [{ id: 42, name: '01 Song.mp3', path: 'Album/01 Song.mp3', type: 'audio/mpeg', size: 4182733, revision: 3, editable: false }, …] }
+```
+
+`files` holds every file of those `types` in the folder and in the folders inside it (12 levels; at most 5000 files,
+`truncated` says when there were more), each with its `path` in the folder. They are given to the window, to read
+(`editable` is false: an app with folders writes only the files given one by one, or made with Save as).
+`gleam.files.remember(folder)` gives a key to the folder, and `gleam.files.reopen(key, { types })` gives it again
+**with what is in it now** — the songs added since, without the ones deleted.
+
+
 The options of `open` and `saveAs`:
 
 | Option | Of | What it does |
@@ -295,6 +368,7 @@ When something goes wrong, the promise rejects with one of these `code`s:
 | `"readonly"` | `write` on a file the user may not change: offer `saveAs` instead. |
 | `"conflict"` | `write`, but the file changed elsewhere after it was read: ask the user, then `write(file, content, { force: true })`. |
 | `"busy"` | An Open or Save as window of this app is already open. |
+| `"denied"` (`openFolder`) | The app did not ask for folders in `<permissions>`. |
 | none | Anything else (no room left, a file too big — 5 MB by default — a network error): show `error.message`. |
 
 `open` and `saveAs` resolve to `null` when the user closes the window without choosing: that is not an error.
@@ -471,11 +545,12 @@ are buttons of the bar (`<bar>`), kept up to date with `gleam.ui.state()` and `g
 4. Every text on screen comes from `gleam.t()`, every menu and bar `label` is a translation key.
 5. No menu bar of its own: commands go in `<menu>` (☰) and `<bar>`, with icons on the first level and on every
    button; their state follows `gleam.ui.state()`, unsaved work `gleam.ui.dirty()`.
-6. No network, no external URLs, no `localStorage`, no modules, no frameworks.
+6. No network but the sites declared in `<permissions><web>`, no external scripts, no `localStorage`, no modules, no
+   frameworks.
 7. It works with a finger on a 360 px wide screen (a tap instead of a double click, a long press instead of a right
    click).
 8. Data are read with `gleam.data.get()` and saved with `gleam.data.set()`.
-9. Files come only from `gleam.files.open()`, `gleam.launch.file`, `gleam.files.saveAs()` and `gleam.files.reopen()` (with a key
+9. Files come only from `gleam.files.open()`, `gleam.files.openFolder()` (with `folders="read"`), `gleam.launch.file`, `gleam.files.saveAs()` and `gleam.files.reopen()` (with a key
    the app kept); `null` (the user gave up)
    and the error codes are handled; `write` is used only when `file.editable` is true.
 10. If the app opens files from Files, `<opens types="…">` lists their extensions and types.
