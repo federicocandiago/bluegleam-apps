@@ -50,7 +50,7 @@
       "plAdd": "Add to the playlist", "plRemove": "Take out of the playlist", "plClear": "Empty the playlist", "plAdded": "In the playlist: {name}",
       "plEmpty": "The playlist is empty. Drag songs here or onto «Playlist», or right click on a song › Add to the playlist. It plays from the top, and each song leaves it once played.",
       "plEmptyPhone": "The playlist is empty. Hold a song down › Add to the playlist. It plays from the top, and each song leaves it once played.",
-      "listen": "Listen", "editStation": "Edit…",
+      "listen": "Listen", "editStation": "Edit…", "barTop": "Bar on top", "barBottom": "Bar at the bottom",
       "m.library": "Library", "m.playback": "Playback", "m.view": "View"
     }</lang>
     <lang code="it">{
@@ -92,7 +92,7 @@
       "plAdd": "Inserisci in playlist", "plRemove": "Togli dalla playlist", "plClear": "Svuota la playlist", "plAdded": "Nella playlist: {name}",
       "plEmpty": "La playlist è vuota. Trascina i brani qui o su «Playlist», oppure tasto destro su un brano › Inserisci in playlist. Suona dall'alto, e ogni brano ne esce dopo essere stato suonato.",
       "plEmptyPhone": "La playlist è vuota. Tieni premuto un brano › Inserisci in playlist. Suona dall'alto, e ogni brano ne esce dopo essere stato suonato.",
-      "listen": "Ascolta", "editStation": "Modifica…",
+      "listen": "Ascolta", "editStation": "Modifica…", "barTop": "Barra in alto", "barBottom": "Barra in basso",
       "m.library": "Libreria", "m.playback": "Riproduzione", "m.view": "Vista"
     }</lang>
   </translations>
@@ -555,40 +555,64 @@ button.th:hover { background: var(--gleam-hover); }
 #top .lcd-btn { height: 26px; min-width: 38px; }
 
 
-/* ── a short window (any width: it wins over the phone's layout): the mini player, one block — the cover as tall as
-   the window, what plays beside it, the keys under it with shuffle, repeat and the volume at their right ── */
+/* ── a short window (any width: it wins over the phone's layout): the mini player. Always the same block — the cover
+   (one of glass when nothing plays), what plays, the time, the keys with shuffle, repeat and the volume at their right;
+   a lower or narrower window makes it smaller, never different ── */
 @media (max-height: 300px) {
   #app { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); grid-template-areas: "top"; }
   #side, #main, #status, #phead, #bnav, #mini, #sheet { display: none !important; }
-  #top { --art: clamp(56px, calc(100vh - 36px), 150px); grid-template-columns: var(--art) minmax(0, 1fr) auto; grid-template-rows: auto auto auto auto;
-    grid-template-areas: "art title tools" "art sub sub" "art time time" "art keys right"; align-content: center; column-gap: 18px; row-gap: 2px;
-    padding: 14px 20px; border-top: 0; background: radial-gradient(80% 120% at 0% 50%, color-mix(in srgb, var(--gleam-accent) 10%, transparent), transparent 70%), var(--gleam-surface); }
+  #top { --art: clamp(48px, min(calc(100vh - 32px), 28vw), 150px); --t: 16px; --s: 13px; --o: 36px; --p: 44px; --mt: 5px; --mk: 7px;
+    grid-template-columns: var(--art) minmax(0, 1fr) auto; grid-template-rows: auto auto auto auto;
+    grid-template-areas: "art title tools" "art sub sub" "art time time" "art keys right"; align-content: center;
+    column-gap: clamp(8px, 2.6vw, 18px); row-gap: 1px; padding: clamp(4px, 4vh, 14px) clamp(10px, 3vw, 20px); border-top: 0;
+    background: radial-gradient(80% 120% at 0% 50%, color-mix(in srgb, var(--gleam-accent) 10%, transparent), transparent 70%), var(--gleam-surface); }
   #top .lcd, #top .lcd-body { display: contents; }
   #top .lcd-art { grid-area: art; width: var(--art); height: var(--art); align-self: center; border-radius: var(--gleam-radius, 8px); }
-  #top .lcd-title { grid-area: title; align-self: end; font-size: 16px; }
-  #top .lcd-sub { grid-area: sub; font-size: 13px; }
-  #top .lcd-time { grid-area: time; margin-top: 6px; }
+  #top .lcd-art.cover:not(.has-pic)::before { font-size: calc(var(--art) * .36); }
+  #top .lcd-title, #app:not(.has-now) #top .lcd-title { grid-area: title; align-self: end; min-width: 0; font-size: var(--t); }
+  #top .lcd-sub { grid-area: sub; min-width: 0; font-size: var(--s); }
+  #top .lcd-time, #app:not(.has-now) #top .lcd-time { display: grid; grid-area: time; margin-top: var(--mt); }
+  #app:not(.has-now) #top .lcd-time { visibility: hidden; } /* nothing plays: its place stays */
   #top .lcd-tools { grid-area: tools; align-self: end; }
-  #top .top-keys { grid-area: keys; display: flex; justify-self: start; gap: 10px; margin-top: 8px; }
-  #top .player-right { grid-area: right; margin-top: 8px; }
-  #app:not(.has-now) #top { grid-template-areas: "title title tools" "sub sub sub" "time time time" "keys keys right"; grid-template-columns: 0 minmax(0, 1fr) auto; }
+  #top .top-keys { grid-area: keys; display: flex; align-items: center; justify-self: start; gap: calc(var(--o) * .28); margin-top: var(--mk); }
+  #top .top-keys .orb { width: var(--o); height: var(--o); }
+  #top .top-keys .orb-play { width: var(--p); height: var(--p); }
+  #top .player-right { grid-area: right; align-self: center; gap: 8px; margin-top: var(--mk); }
+  #top .volume { width: clamp(70px, 14vw, 120px); }
+  #app:not(.has-now) #top .lcd-art { display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--gleam-accent) 40%, transparent);
+    background: radial-gradient(80% 55% at 50% 0%, rgba(255, 255, 255, .55), transparent 70%), linear-gradient(160deg, color-mix(in srgb, var(--gleam-accent) 45%, #fff), var(--gleam-accent)); }
+  #app:not(.has-now) #top .lcd-art::after { content: "♫"; color: #fff; font-size: calc(var(--art) * .42); line-height: 1; text-shadow: 0 1px 3px rgba(0, 0, 0, .25); }
 }
-/* a short and narrow window: a small cover, the keys under all */
+/* narrower: the buttons of long recordings go (−30, the speed, +30), the keys a little smaller */
 @media (max-height: 300px) and (max-width: 520px) {
-  #top { --art: 56px; grid-template-columns: var(--art) minmax(0, 1fr) auto; grid-template-areas: "art title title" "art sub sub" "time time time" "keys keys right"; column-gap: 12px; padding: 10px 14px; }
-  #top .top-keys { gap: 8px; }
-  #top .top-keys .orb { width: 34px; height: 34px; }
-  #top .top-keys .orb-play { width: 42px; height: 42px; }
+  #top { --o: 32px; --p: 40px; }
   #top .lcd-tools { display: none; }
-  #top .volume { width: 80px; }
 }
-/* a very short one: no cover, what plays and the keys */
+/* narrower still: the volume is its key alone (a click mutes) */
+@media (max-height: 300px) and (max-width: 460px) {
+  #top .volume { width: auto; }
+  #top .volume #vol { display: none; }
+  #top .player-right { gap: 2px; }
+  #top .mini-btn { width: 26px; }
+}
+/* lower: smaller letters and keys */
 @media (max-height: 200px) {
-  #top { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title tools" "time time" "keys right"; padding: 8px 14px; }
-  #top .lcd-art, #top .lcd-sub { display: none; }
-  #top .top-keys { margin-top: 4px; }
-  #top .top-keys .orb { width: 30px; height: 30px; }
-  #top .top-keys .orb-play { width: 38px; height: 38px; }
+  #top { --t: 14.5px; --s: 12px; --o: 30px; --p: 38px; --mt: 3px; --mk: 4px; row-gap: 0; }
+}
+@media (max-height: 130px) {
+  #top { --t: 13.5px; --s: 11.5px; --o: 26px; --p: 32px; --mt: 1px; --mk: 2px; }
+}
+/* the lowest a window gets: no room for a second line */
+@media (max-height: 100px) {
+  #top { grid-template-areas: "art title tools" "art time time" "art keys right"; grid-template-rows: auto auto auto; }
+  #top .lcd-sub { display: none; }
+}
+
+
+/* ── a computer, the whole window: the bar of what plays on top, if one chose it (a right click on the bar) ── */
+@media (min-width: 641px) and (min-height: 301px) {
+  #app.bar-top { grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "top top" "side main" "side status"; }
+  #app.bar-top #top { border-top: 0; border-bottom: 1px solid var(--line); }
 }
 
 
@@ -1693,7 +1717,7 @@ button.th:hover { background: var(--gleam-hover); }
             popMenu(e.clientX, e.clientY, columns.filter((c) => c.label && c.cls !== 'c-title').map((c) => ({
                 label: c.label,
                 checked: !hide.includes(c.cls),
-                action: () => { data.hide[kind] = hide.includes(c.cls) ? hide.filter((x) => x !== c.cls) : [...hide, c.cls]; save(); render(true); },
+                action: () => { data.hide[kind] = hide.includes(c.cls) ? hide.filter((x) => x !== c.cls) : [...hide, c.cls]; save(true); render(true); },
             })));
         });
         if (!items.length && empty) { const e = el('div', 'none', empty); rows.append(e); return wrap; }
@@ -2481,19 +2505,19 @@ button.th:hover { background: var(--gleam-hover); }
         const add = ids.filter((id) => !data.playlist.includes(id));
         if (!add.length) return;
         data.playlist.push(...add);
-        save();
+        save(true);
         gleam.ui.toast(T('plAdded', { name }));
         if (view === 'playlist' || view === 'home') render(true);
     }
     function plRemove(id) {
         data.playlist = data.playlist.filter((x) => x !== id);
-        save();
+        save(true);
         render(true);
     }
     function plClear() {
         data.playlist = [];
         fromPlaylist = false;
-        save();
+        save(true);
         render(true);
     }
     /** a song of the playlist moved before another (null: to the end) */
@@ -2503,7 +2527,7 @@ button.th:hover { background: var(--gleam-hover); }
         const i = before == null ? -1 : pl.indexOf(before);
         pl.splice(i < 0 ? pl.length : i, 0, id);
         data.playlist = pl;
-        save();
+        save(true);
         render(true);
     }
     const plSide = $('#side [data-view="playlist"]');
@@ -2546,6 +2570,17 @@ button.th:hover { background: var(--gleam-hover); }
         if (box.matches('.album')) { const a = albums().find((v) => v.key === box.dataset.key); if (a) popMenu(x, y, albumMenu(a)); return; }
         const s = data.favs.find((v) => String(v.id) === box.dataset.id);
         if (s) popMenu(x, y, stationMenu(s, data.favs.slice()));
+    });
+    // the bar of what plays, on a computer: on top or at the bottom (a right click on it chooses)
+    const drawBar = () => $('#app').classList.toggle('bar-top', data.bar === 'top');
+    drawBar();
+    const whole = matchMedia('(min-width: 641px) and (min-height: 301px)');
+    onMenu($('#top'), '#top', (b, x, y) => {
+        if (!whole.matches) return;
+        popMenu(x, y, [
+            { label: T('barTop'), checked: data.bar === 'top', action: () => { data.bar = 'top'; save(true); drawBar(); } },
+            { label: T('barBottom'), checked: data.bar !== 'top', action: () => { data.bar = 'bottom'; save(true); drawBar(); } },
+        ]);
     });
     onMenu($('#side'), '[data-view="playlist"]', (b, x, y) => popMenu(x, y, [
         { label: T('play'), disabled: !data.playlist.some((id) => tracks.has(id)), action: () => { const t = data.playlist.map((id) => tracks.get(id)).find(Boolean); if (t) playPlaylist(t); } },
