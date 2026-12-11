@@ -11,6 +11,7 @@ install in a few seconds, each theme a folder — and an example to learn from.
 | 🕓 | [`apps/clock.gleam`](apps/clock.gleam) | **Clock** («Orologio»): a clock for the desktop, with hands or with digits — a click changes the face, each clock remembers its own. An app made **only of widgets**, and the example of them |
 | 📝 | [`apps/notes.gleam`](apps/notes.gleam) | **Notes**: a tiny list of notes, and the smallest complete example of the format (menu, shortcuts, an asset, a data migration) |
 | 📖 | [`apps/books.gleam`](apps/books.gleam) | **Books** («Libri»): reads your ePub books, turning the pages or scrolling, with the contents on the side and notes over the page; A− A+ (or a pinch) for the size, *Night* for a dark page, the font you like; highlights, listed next to the contents; remembers where you are in each book, from any computer, and a tap on a book of the library opens it there. Opens the zip in the browser and shows each chapter cleaned (no scripts, nothing that leaves the page) |
+| 📔 | [`apps/daybook.gleam`](apps/daybook.gleam) | **Diary** («Diario»): a page a day, with the month beside it — the days you wrote stand out, the week of the year at the foot; several diaries, find as you type (the days with the words around them), print, export to Markdown or text, a zen mode with only the page (F9). Its own menu bar, with hot keys and the F keys, drawn in the look of your theme. Your pages stay in one file of your Files, `Journal.diary`: the app asks for it the first time, then opens it by itself |
 
 Every app speaks English and Italian, follows the light and dark themes of the desktop, and works on phones too.
 
@@ -58,6 +59,8 @@ All of them are made to be played and used with a finger:
 - **Books**: a tap on the right or left of the page turns it, a swipe too; two fingers apart or together make the
   text bigger or smaller; the contents cover the page and close when a chapter is chosen; a long press selects a
   passage to highlight.
+- **Diary**: one column, the page under Bluegleam's bar; a tap on the date (or on ▾) shows the month, a tap on a day writes on it;
+  the menus are in ☰. In zen mode the arrows for the day before and after sit at the bottom, away from the text.
 
 The general rules for phones are in the guide below, under *Phones and tablets*.
 
