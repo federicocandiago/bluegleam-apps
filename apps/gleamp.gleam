@@ -9,7 +9,7 @@
   computer a side column with the keys, what plays at the foot, a mini player when the window is low; on a phone,
   tabs, a bar with what plays and the player over the whole screen.
 -->
-<gleam-app id="net.bluegleam.gleamp" version="1.0.0" author="Bluegleam">
+<gleam-app id="net.bluegleam.gleamp" version="1.0.1" author="Bluegleam">
   <translations>
     <lang code="en" default="true">{
       "name": "Gleamp",
@@ -413,14 +413,6 @@ button.th:hover { background: var(--gleam-hover); }
 .home-row.is-action { grid-template-columns: 30px minmax(0, 1fr); color: var(--accent); }
 .carousel { display: flex; gap: 14px; overflow-x: auto; padding: 0 16px 6px; scroll-padding: 0 16px; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .carousel .album { flex: none; width: 124px; scroll-snap-align: start; }
-.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 12px; padding: 14px; }
-.tile { position: relative; min-width: 0; }
-.tile-play { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; padding: 0; border: 0; background: none; font-size: 12.5px; text-align: center; }
-.tile .cover, .tile .add-box { width: 100%; aspect-ratio: 1; border-radius: var(--gleam-radius); }
-.tile .add-box { display: grid; place-items: center; border: 2px dashed var(--line); color: var(--muted); font-size: 34px; font-weight: 300; }
-.tile .name { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tile.is-now .cover { box-shadow: 0 0 0 3px var(--accent), 0 0 14px var(--glow); }
-.tile-more { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .38); color: #fff; font-size: 15px; line-height: 1; }
 .srow { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 12px; width: 100%; padding: 6px 16px; border: 0; background: none; text-align: left; }
 .srow:active { background: var(--gleam-hover); }
 .srow > .cover, .srow > .logo-box { width: 44px; height: 44px; border-radius: var(--corner); }
@@ -431,9 +423,6 @@ button.th:hover { background: var(--gleam-hover); }
 .srow .s { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .srow.is-now .t { color: var(--accent); font-weight: 600; }
 .search-page .search { margin: 12px; }
-.edit { flex: none; margin-left: auto; padding: 0 4px; border: 0; background: none; color: var(--accent); font-size: 11.5px; opacity: 0; }
-.tr:hover .edit, .tr.is-selected .edit, .edit:focus-visible { opacity: 1; }
-.rows:focus .tr.is-selected .edit { color: var(--sel-text); }
 .station-dialog { width: min(440px, calc(100vw - 24px)); }
 .station-dialog h2 { margin: 0 0 12px; font-size: 17px; }
 .station-dialog .hint { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
@@ -617,7 +606,7 @@ button.th:hover { background: var(--gleam-hover); }
 
 
 /* ── menus, dragging, the columns one chooses ── */
-.tr, .album, .tile { -webkit-touch-callout: none; }
+.tr, .album { -webkit-touch-callout: none; }
 #side .src.is-drop { background: var(--sel-soft); box-shadow: inset 0 0 0 2px var(--accent); }
 .drop-line { position: absolute; left: 0; right: 0; z-index: 2; height: 2px; margin-top: -1px; background: var(--accent); pointer-events: none; }
 @media (min-width: 641px) {
@@ -1722,6 +1711,8 @@ button.th:hover { background: var(--gleam-hover); }
         });
         if (!items.length && empty) { const e = el('div', 'none', empty); rows.append(e); return wrap; }
         const H = () => (phone.matches ? 54 : 22);
+        spacer.style.height = items.length * H() + 'px'; // its height at once: the place it was scrolled to can be given back
+        rows.dataset.restoring = '1'; // (until then its scroll is not yet the one to keep)
         let drawn = new Map();
         const draw = () => {
             const h = H();
@@ -1822,7 +1813,7 @@ button.th:hover { background: var(--gleam-hover); }
             });
         }
         new ResizeObserver(draw).observe(rows);
-        requestAnimationFrame(() => { rows.scrollTop = scrolls[viewKey()] || 0; draw(); });
+        requestAnimationFrame(() => { rows.scrollTop = scrolls[viewKey()] || 0; delete rows.dataset.restoring; draw(); });
         return wrap;
     }
 
@@ -1871,12 +1862,6 @@ button.th:hover { background: var(--gleam-hover); }
                 const logo = el('span', 'logo');
                 if (s.icon) { const img = new Image(); img.alt = ''; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer'; img.onerror = () => img.remove(); img.src = s.icon; logo.append(img); }
                 name.append(logo, el('span', 'name', s.name));
-                if (view === 'favs') {
-                    const edit = el('button', 'edit', T('edit'));
-                    edit.type = 'button';
-                    edit.addEventListener('click', (e) => { e.stopPropagation(); stationDialog(s); });
-                    name.append(edit);
-                }
                 r.append(el('span', 'td c-star'), name, el('span', 'td c-tags', s.tags), el('span', 'td c-cc', s.cc), el('span', 'td c-format', [s.codec, s.br ? s.br + ' kbps' : ''].filter(Boolean).join(' · ')));
                 r.firstChild.append(star);
             },
@@ -1890,7 +1875,7 @@ button.th:hover { background: var(--gleam-hover); }
         if (!phone.matches && ['home', 'search', 'folders'].includes(view)) { view = 'songs'; arg = null; } // pages of a phone
         const main = $('#list');
         const list = main.querySelector('.rows');
-        if (list && keepScroll) scrolls[viewKey()] = list.scrollTop;
+        if (list && keepScroll && !list.dataset.restoring) scrolls[viewKey()] = list.scrollTop;
         main.replaceChildren();
         main.className = 'list is-' + view;
         $('#radio-tools').hidden = view !== 'radio';
@@ -1911,7 +1896,7 @@ button.th:hover { background: var(--gleam-hover); }
         else if (view === 'folders') main.append(foldersPage());
         else if (view === 'albums') main.append(albumGrid());
         else if (view === 'radio') { drawRadioTools(); main.append(radioView()); }
-        else if (view === 'favs') main.append(phone.matches ? favTiles() : stationTable(data.favs.slice(), T('favsEmpty')));
+        else if (view === 'favs') main.append(stationTable(data.favs.slice(), T('favsEmpty')));
         else {
             if (view === 'album') main.append(albumHead());
             if (view === 'folder') main.append(crumb(folders.get(arg)?.name || '', 'songs'));
@@ -2068,7 +2053,7 @@ button.th:hover { background: var(--gleam-hover); }
         $$('.js-fav').forEach((b) => { const on = now?.kind === 'radio' && isFav(now.station); b.textContent = on ? '★' : '☆'; b.classList.toggle('is-on', on); b.title = on ? T('unfav') : T('fav'); });
         $$('.js-shuffle').forEach((b) => b.classList.toggle('is-on', !!data.shuffle));
         $$('.js-repeat').forEach((b) => { b.classList.toggle('is-on', data.repeat !== 'off'); b.classList.toggle('is-one', data.repeat === 'one'); b.title = data.repeat === 'one' ? T('repeatOne') : T('repeat'); });
-        $$('#list .tile, #list .srow[data-id]').forEach((r) => r.classList.toggle('is-now', !!now && String(now.kind === 'file' ? now.track.id : now.station.id) === r.dataset.id));
+        $$('#list .srow[data-id]').forEach((r) => r.classList.toggle('is-now', !!now && String(now.kind === 'file' ? now.track.id : now.station.id) === r.dataset.id));
         if (!$('#queue').hidden) drawQueue();
         gleam.ui.state('shuffle', { checked: !!data.shuffle });
         gleam.ui.state('repeat', { checked: data.repeat !== 'off' });
@@ -2213,38 +2198,6 @@ button.th:hover { background: var(--gleam-hover); }
         });
         if (folders.size) page.append(rows);
         page.append(actionsBox);
-        return page;
-    }
-    function favTiles() {
-        const page = keepScroll(el('div', 'page'));
-        const grid = el('div', 'tiles');
-        data.favs.forEach((s) => {
-            const t = el('div', 'tile');
-            t.dataset.id = s.id;
-            const play = el('button', 'tile-play');
-            play.type = 'button';
-            const box = el('span', 'cover is-station');
-            if (s.icon) { const img = new Image(); img.alt = ''; img.referrerPolicy = 'no-referrer'; img.onload = () => { box.classList.add('has-pic'); box.replaceChildren(img); }; img.src = s.icon; }
-            play.append(box, el('span', 'name', s.name));
-            play.addEventListener('click', () => playStation(s, data.favs.slice()));
-            const more = el('button', 'tile-more', '⋯');
-            more.type = 'button';
-            more.title = T('edit');
-            more.setAttribute('aria-label', more.title);
-            more.addEventListener('click', () => stationDialog(s));
-            t.append(play, more);
-            if (now?.kind === 'radio' && now.station.id === s.id) t.classList.add('is-now');
-            grid.append(t);
-        });
-        const add = el('div', 'tile');
-        const addB = el('button', 'tile-play');
-        addB.type = 'button';
-        addB.dataset.act = 'addStation';
-        addB.append(el('span', 'add-box', '+'), el('span', 'name', T('addStationShort')));
-        add.append(addB);
-        grid.append(add);
-        page.append(grid);
-        if (!data.favs.length) page.append(el('p', 'none', T('favsEmpty')));
         return page;
     }
     // one search for songs, albums, artists and the stations of Radio Browser
@@ -2566,10 +2519,9 @@ button.th:hover { background: var(--gleam-hover); }
             ...(isFav(s) ? [{ label: T('editStation'), action: () => stationDialog(s) }] : []),
         ];
     }
-    onMenu($('#list'), '.album[data-key], .tile[data-id]', (box, x, y) => {
-        if (box.matches('.album')) { const a = albums().find((v) => v.key === box.dataset.key); if (a) popMenu(x, y, albumMenu(a)); return; }
-        const s = data.favs.find((v) => String(v.id) === box.dataset.id);
-        if (s) popMenu(x, y, stationMenu(s, data.favs.slice()));
+    onMenu($('#list'), '.album[data-key]', (box, x, y) => {
+        const a = albums().find((v) => v.key === box.dataset.key);
+        if (a) popMenu(x, y, albumMenu(a));
     });
     // the bar of what plays, on a computer: on top or at the bottom (a right click on it chooses)
     const drawBar = () => $('#app').classList.toggle('bar-top', data.bar === 'top');

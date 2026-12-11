@@ -13,6 +13,7 @@ install in a few seconds, each theme a folder — and an example to learn from.
 | 📖 | [`apps/books.gleam`](apps/books.gleam) | **Books** («Libri»): reads your ePub books, turning the pages or scrolling, with the contents on the side and notes over the page; A− A+ (or a pinch) for the size, *Night* for a dark page, the font you like; highlights, listed next to the contents; remembers where you are in each book, from any computer, and a tap on a book of the library opens it there. Opens the zip in the browser and shows each chapter cleaned (no scripts, nothing that leaves the page) |
 | 📔 | [`apps/daybook.gleam`](apps/daybook.gleam) | **Diary** («Diario»): a page a day, with the month beside it — the days you wrote stand out, the week of the year at the foot; several diaries, find as you type (the days with the words around them), print, export to Markdown or text, a zen mode with only the page (F9). Its own menu bar, with hot keys and the F keys, drawn in the look of your theme. Your pages stay in one file of your Files, `Journal.diary`: the app asks for it the first time, then opens it by itself |
 | 🎵 | [`apps/gleamp.gleam`](apps/gleamp.gleam) | **Gleamp**: your music and the radio stations of the world, in one player. Give it folders of your Files: it reads the tags of the songs and lays them out by song and by album, with their covers; a long recording (a radio show, an audiobook) starts at once, jumps anywhere and picks up where you left it, with −30, +30 and the speed. A playlist you fill by dragging songs onto it or with a right click: it plays from the top, and each song leaves it once played. A right click on the titles of the columns chooses which ones show. The radio comes from Radio Browser, a free directory of stations (only those on https): search them, keep your favourites with ☆ (or a right click), or add one by its address. A right click on the bar of what plays puts it on top or at the bottom; when the window is low it becomes a mini player, always the same block, only smaller. The example of `<permissions>`: folders to read, and some sites of the web |
+| 🖼️ | [`apps/gallery.gleam`](apps/gallery.gleam) | **Gallery** («Galleria»): your photos, small and by month — or folder by folder — from the thumbnails Files already keeps, so a thousand show at once; open one to see it big on a dark background, with the ones around it in a strip, its date, camera and size; ★ for your favourites, a slideshow, a double click to look closer. The date a photo was taken and its camera come from the photo itself (EXIF). The example of `gleam.files.thumbs` |
 
 Every app speaks English and Italian, follows the light and dark themes of the desktop, and works on phones too.
 
@@ -70,7 +71,9 @@ All of them are made to be played and used with a finger:
 - **Gleamp**: three tabs at the bottom, Library, Radio and Search; what plays sits just above them (a swipe sideways
   goes to the song before or after), a tap opens the player over the whole screen, a swipe down closes it. A phone
   turned sideways shows the whole app, as a computer does. A long press on a song, an album or a station opens its menu
-  (play, add to the playlist, favourites).
+  (play, add to the playlist, favourites, edit a station).
+- **Gallery**: four photos a row, the library and the folders as a row of buttons on top; a tap opens a photo, a swipe
+  sideways goes to the next one, a swipe down closes it; a long press shows its menu.
 
 The general rules for phones are in the guide below, under *Phones and tablets*.
 
@@ -209,6 +212,7 @@ const key = await gleam.files.remember(file)                       // a key to o
 const again = await gleam.files.reopen(key)                        // that file, given to this window again (code "denied": gone)
 const head = await gleam.files.read(file, 'arrayBuffer', { start: 0, end: 65536 }) // only those bytes (the tags of a song)
 const src = await gleam.files.url(file)                            // an address for <audio>, <video>, <img>: read a piece at a time
+const small = await gleam.files.thumbs(pictures)                   // { id: data URL of the thumbnail, or null }: the ones in sight
 const dir = await gleam.files.openFolder({ types: ['audio/*'] })   // with <files folders="read">: a folder and its files, or null
 
 
@@ -337,12 +341,18 @@ reads it a piece at a time, as it plays: a recording of three hours starts at on
 waiting. The address works for 12 hours, only for that file and that app; ask for a new one when it fails
 (`error` on the element).
 
+**Thumbnails.** `gleam.files.thumbs(files)` gives the small pictures Files keeps of pictures (JPEG, PNG, GIF, WebP,
+AVIF, BMP): 256 px on the longer side, turned upright, as `{ id: data URL }` — `null` for a file with none. A
+gallery shows those, and asks for the whole picture (`gleam.files.url`) only for the one opened. Ask for the ones in
+sight, a screenful at a time (up to 600 in one call): the first time a thumbnail is made it takes a moment.
+
 **Folders** (only with `<permissions><files folders="read"/>`): `gleam.files.openFolder({ types })` shows Bluegleam's
 window to choose a folder. It resolves to the folder, or `null`:
 
 ```js
 { id: 7, name: 'Music', folder: true, truncated: false,
-  files: [{ id: 42, name: '01 Song.mp3', path: 'Album/01 Song.mp3', type: 'audio/mpeg', size: 4182733, revision: 3, editable: false }, …] }
+  files: [{ id: 42, name: '01 Song.mp3', path: 'Album/01 Song.mp3', type: 'audio/mpeg', size: 4182733, revision: 3, editable: false,
+           modified: '2026-12-11T10:04:00+01:00' }, …] }
 ```
 
 `files` holds every file of those `types` in the folder and in the folders inside it (12 levels; at most 5000 files,
