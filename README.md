@@ -86,10 +86,10 @@ apps are welcome — one `.gleam` file per app, in `games/` or `apps/`, with Eng
 
 # The .gleam format
 
-**Bluegleam** is a desktop that runs in the browser. A Bluegleam app is **one XML file** with the extension `.gleam`:
-its texts, icon, menu, style, HTML and JavaScript all live in that file. The user uploads it in
+**Bluegleam** is a desktop that runs in the browser. A Bluegleam app made by its users is called a **Dotgleam**:
+**one XML file** with the extension `.gleam`: its texts, icon, menu, style, HTML and JavaScript all live in that file. The user uploads it in
 *Install apps › Add an app*; from then on it has its own icon and window, and the same bar as every other app of
-the desktop: ☰ with its menu, its title, its buttons, ⚙.
+the desktop: ☰ with its menu, its buttons, ⚙ (its title is on the window).
 
 This guide is complete: an app written by following it, part by part, works the first time. It describes the
 format, what an app can do, the `gleam` object it talks to the desktop with, the rules for phones, a complete
@@ -106,11 +106,12 @@ asks for in `<permissions>` (folders of files, some sites of the web), which the
   - **open, read and save the user's files — only those the user chooses for it** in Bluegleam's own Open and
     Save as windows, or opens with it from Files (`gleam.files`, see *Files* below); with
     `<permissions><files folders="read"/>`, whole **folders** the user chooses, to read;
-  - play sounds and videos and show pictures **of the user's files** (`gleam.files.url`), a piece at a time;
+  - play sounds and videos and show pictures **of the user's files** (`gleam.files.url`), a piece at a time, and
+    show the thumbnails Files keeps of the pictures given to it (`gleam.files.thumbs`);
   - with `<permissions><web …/>`, **reach the sites it declares** (see *Permissions*);
   - show toasts and confirmations, set its title, fill ☰ and the bar of its window, open another window of itself;
-  - ask its own question before its window closes, with OK and Cancel (`gleam.ui.confirmClose(text)`: Paint asks it
-    when the drawing has unsaved changes);
+  - ask its own question before its window closes, with OK and Cancel (`gleam.ui.confirmClose(text)`);
+  - offer **widgets** for the desktop, small views of itself (see *Widgets*);
   - use its own pictures, sounds and fonts (assets) and texts (translations);
   - follow the desktop's theme, light and dark.
 - **It cannot**
@@ -176,7 +177,7 @@ The parts, in any order inside `<gleam-app>`:
 | `<opens>` | no | The files the app can open from Files, in `types`, separated by spaces: extensions (`.png`) and types (`image/png`, `image/*`). The app is then offered in **Files › Open with…** for those files (a double click keeps opening them with the desktop's own app). See *Files*. |
 | `<permissions>` | no | What the app asks for beyond its window, shown to the user before it is installed and in its settings: `<files folders="read"/>` (it may be given whole folders) and `<web connect="…" media="…"/>` (the sites it reaches). See *Permissions*. |
 | `<menu>` | no | What ☰ shows (see *The bar*): `<menu label="…">` holding `<item>` and `<separator/>`. The items of the **first** menu are the first level of ☰; each **other** menu is one entry of the first level (with its `icon`) that opens its items. `label` attributes are **translation keys**. An `<item>` has an `action` (a word your script receives), an optional `shortcut` (`F2`, `Ctrl+Z`, `Ctrl+Shift+S`…), an optional `icon` (shown on the first level only), and `target="window"` to run the action in a **new window** of the app (which receives it as `gleam.launch.action`). Up to 8 menus of 30 items. |
-| `<bar>` | no | Buttons of the window's bar, right of the title: up to 6 `<item>` like those of a menu, plus `primary="true"` for the main one (at most one: Save, Send…). Each has an `icon`: the bar shows the words on a computer and the icon on a phone. |
+| `<bar>` | no | Buttons of the window's bar, on its right before ⚙: up to 6 `<item>` like those of a menu, plus `primary="true"` for the main one (at most one: Save, Send…). Each has an `icon`: the bar shows the words on a computer and the icon on a phone. |
 | `<style>` | no | CSS for the app. |
 | `<body>` | one of the two | HTML placed in `<body>`. |
 | `<script>` | one of the two | JavaScript placed at the end of `<body>`. A classic script, not a module. |
@@ -215,7 +216,6 @@ const src = await gleam.files.url(file)                            // an address
 const small = await gleam.files.thumbs(pictures)                   // { id: data URL of the thumbnail, or null }: the ones in sight
 const dir = await gleam.files.openFolder({ types: ['audio/*'] })   // with <files folders="read">: a folder and its files, or null
 
-
 gleam.on('menu', (action) => { … })          // an item of ☰, a button of the bar or a shortcut was used
 gleam.on('theme', (scheme) => { … })         // the user switched light/dark: "light" | "dark"
 gleam.on('data', () => { … })                 // another window or widget of the app saved its data: read them again
@@ -224,14 +224,20 @@ gleam.launch.widget                           // drawing a widget on the desktop
 const mine = await gleam.widget.config.get()  // what this one widget keeps for itself (null the first time)
 await gleam.widget.config.set({ city: 'Rome' })  // saves it: a small JSON object, up to 16 KB
 
-await gleam.ui.title('Report.txt')           // the title, in the bar and on the window (document.title is not shown)
-await gleam.ui.dirty(true)                   // unsaved changes: a dot by the title, closing asks first; false when saved
+await gleam.ui.title('Report.txt')           // the title of the window (document.title is not shown)
+await gleam.ui.dirty(true)                   // unsaved changes: «•» before the title, closing asks first; false when saved
+await gleam.ui.confirmClose(gleam.t('leave'))  // closing the window asks this instead, with OK and Cancel; null: no more
 await gleam.ui.state('undo', { disabled: true })  // an item of ☰ and of the bar: disabled, checked (✓), hidden
 await gleam.ui.toast('Saved')                // a short message at the bottom
 const yes = await gleam.ui.confirm('Delete everything?')   // true or false
 await gleam.ui.open('new')                   // a new window of this app, with gleam.launch.action = "new"
 await gleam.ui.close()                       // closes this window
 ```
+
+`gleam.ui.dirty()` asks a question of Bluegleam's own («There are unsaved changes…»). With `gleam.ui.confirmClose(text)`
+the app chooses the words: the desktop shows them with OK and Cancel whenever the window is about to close (its ✕,
+«Close all», signing out), and the window stays open on Cancel. Set it when there is something to lose, take it
+away with `gleam.ui.confirmClose(null)` once it is safe; `gleam.ui.close()` closes without asking.
 
 `gleam.data.set()` without `force` is refused (`code === "conflict"`) when another window of the same app saved
 after this one read the data: read again with `gleam.data.get()`, merge, save. For simple apps
@@ -266,14 +272,14 @@ Dotgleam (`GLEAM_WEB=false`): the app then works as if it had no `<web>` — kee
 Every window has the same bar, drawn by Bluegleam, not by the app:
 
 ```
-[☰]  Title ………………………  [buttons of <bar>]  [⚙]
+[☰]  ………………………………  [buttons of <bar>]  [⚙]        (the title is on the window)
 ```
 
 - **☰**, always first, opens the app's menu: the items of the first `<menu>`, then the other menus as entries
   that open their own items (*Edit ›*), then *About* (with `name`, `description`, `info`). On a phone, buttons of
   the bar that have no room go into ☰ too.
-- **The title** is the app's name until `gleam.ui.title()` changes it (the name of the open file, for instance);
-  `gleam.ui.dirty(true)` puts a dot by it.
+- **The title** is the app's name until `gleam.ui.title()` changes it (the name of the open file, for instance); it is
+  shown on the window, not repeated in the bar, and `gleam.ui.dirty(true)` puts «•» before it.
 - **The buttons** of `<bar>`: words on a computer, only the icon on a phone. Without an `icon` a button can't
   shrink, so it is the first to go into ☰.
 - **⚙** opens the app's page in Applications: its details, where it shows, what it may do.
@@ -291,10 +297,11 @@ Keep the state honest: `gleam.ui.state('redo', { disabled: true })` when there i
 with nothing to save). It applies to the item of ☰ and to the button of the bar with that `action`.
 
 **Icons** (for `icon="…"`): `new`, `open`, `save`, `save-as`, `print`, `download`, `upload`, `new-window`,
-`folder-plus`, `plus`, `edit`, `trash`, `archive`, `undo`, `redo`, `eraser`, `refresh`, `search`, `share`, `people`,
+`folder-plus`, `plus`, `edit`, `trash`, `archive`, `undo`, `redo`, `eraser`, `refresh`, `search`, `bold`, `italic`, `align-left`, `align-center`, `align-right`, `text-color`, `fill-color`, `function`, `share`, `send`, `copy`, `people`,
 `star`, `flag`, `play`, `check`, `close`, `info`, `help`, `settings`, `view`, `list`, `grid`, `details`, `month`,
-`agenda`, `day`, `today`, `image`, `text`, `palette`, `link`, `mail`, `home`, `sidebar`, `back`, `forward`, `up`, `zoom-in`, `zoom-out`, `moon`,
-`news`, `podcast`, `feeds`, `lines`, `clock`, `tag`, `clip`, `checklist`, `activity`. An unknown name shows no icon.
+`agenda`, `day`, `today`, `image`, `camera`, `rotate`, `text`, `palette`, `link`, `mail`, `home`, `sidebar`, `back`, `forward`, `up`, `zoom-in`, `zoom-out`, `moon`,
+`news`, `podcast`, `feeds`, `lines`, `clock`, `tag`, `clip`, `checklist`, `activity`, `bell`, `lock`, `key`, `cloud`, and for writing `underline`, `strike`,
+`highlight`, `h1`, `h2`, `paragraph`, `numbers`, `quote`, `chain` (a link in a text). An unknown name shows no icon.
 
 ## Files
 
@@ -360,7 +367,6 @@ window to choose a folder. It resolves to the folder, or `null`:
 (`editable` is false: an app with folders writes only the files given one by one, or made with Save as).
 `gleam.files.remember(folder)` gives a key to the folder, and `gleam.files.reopen(key, { types })` gives it again
 **with what is in it now** — the songs added since, without the ones deleted.
-
 
 The options of `open` and `saveAs`:
 
